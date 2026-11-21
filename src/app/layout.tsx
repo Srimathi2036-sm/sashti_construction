@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Sashti Construction – Building Your Vision with Quality and Excellence | Salem",
+  description: "Your Trusted Construction Company in Salem. Specialising in residential building construction, commercial building construction, interior designing, architectural planning, 2D elevation planning, and 3D elevation planning.",
+  keywords: [
+    "Sashti Construction",
+    "Construction Company in Salem",
+    "Builders in Salem",
+    "Residential Construction Salem",
+    "Commercial Building Salem",
+    "Interior Designing Salem",
+    "Architectural Planning Salem",
+    "2D Elevation Planning",
+    "3D Elevation Planning",
+    "Salem Builders",
+    "Civil Contractors Salem"
+  ],
+  authors: [{ name: "Sashti Construction" }],
+  icons: {
+    icon: "/images/logo.png",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={`scroll-smooth ${outfit.variable} ${plusJakartaSans.variable}`}>
+      <head>
+        <link rel="icon" href="/images/logo.png" />
+      </head>
+      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950 font-sans">
+        {children}
+      </body>
+    </html>
+  );
+}
