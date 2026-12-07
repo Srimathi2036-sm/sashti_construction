@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 interface NavbarProps {
@@ -12,51 +13,46 @@ interface NavbarProps {
 export default function Navbar({ onOpenConsultation }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const pathname = usePathname();
+  const isAboutPage = pathname === "/about";
+  const isServicesPage = pathname?.startsWith("/services") ?? false;
+  const isContactPage = pathname === "/contact";
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-
-      const sections = ["home", "about", "services", "contact"];
-      const current = sections.find((section) => {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          return rect.top <= 140 && rect.bottom >= 140;
-        }
-        return false;
-      });
-      if (current) setActiveSection(current);
+      setIsScrolled(window.scrollY > 40);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#home", id: "home" },
-    { name: "About us", href: "#about", id: "about" },
-    { name: "Services", href: "#services", id: "services" },
-    { name: "Contact us", href: "#contact", id: "contact" },
+    { name: "Home", href: "/", id: "home" },
+    { name: "About us", href: "/about", id: "about" },
+    { name: "Services", href: "/services", id: "services" },
+    { name: "Contact us", href: "/contact", id: "contact" },
   ];
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof navLinks[0]) => {
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const topOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
+
+    if (!isAboutPage && !isServicesPage && !isContactPage) {
+      if (link.id === "home") {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+    } else if (isAboutPage && link.id === "about") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (pathname === "/services" && link.id === "services") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (isContactPage && link.id === "contact") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -66,8 +62,8 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
       <header
         className={`transition-all duration-300 ${
           isScrolled
-            ? "bg-[#0a1931]/90 backdrop-blur-xl shadow-2xl border-b border-white/15 py-3"
-            : "bg-transparent border-b border-white/10 py-5"
+            ? "bg-[#0a1931]/95 backdrop-blur-xl shadow-2xl border-b border-white/15 py-3"
+            : "bg-gradient-to-b from-[#0a1931]/80 via-[#0a1931]/40 to-transparent border-b border-white/10 py-5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,8 +71,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             
             {/* Left Corner: Logo */}
             <Link
-              href="#home"
-              onClick={(e) => handleNavClick(e, "#home")}
+              href="/"
               className="flex items-center gap-3 group focus:outline-none"
             >
               <div className="bg-white/95 rounded-xl px-2.5 py-1.5 shadow-lg shadow-black/20 border border-white/40 group-hover:border-amber-400 transition-all flex items-center justify-center">
@@ -94,12 +89,18 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             {/* Nav Links */}
             <nav className="hidden md:flex items-center space-x-3 lg:space-x-8">
               {navLinks.map((link) => {
-                const isActive = activeSection === link.id;
+                const isActive = isAboutPage
+                  ? link.id === "about"
+                  : isServicesPage
+                    ? link.id === "services"
+                    : isContactPage
+                      ? link.id === "contact"
+                      : link.id === "home";
                 return (
-                  <a
+                  <Link
                     key={link.name}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
+                    onClick={(e) => handleNavClick(e, link)}
                     className={`relative px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-200 flex items-center gap-1 drop-shadow-sm ${
                       isActive
                         ? "text-amber-400 font-bold"
@@ -110,7 +111,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                     {isActive && (
                       <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full shadow-sm shadow-amber-400" />
                     )}
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
@@ -134,12 +135,18 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#0a1931]/98 backdrop-blur-2xl border-b border-white/15 px-4 pt-3 pb-6 space-y-2 animate-fade-in mt-2">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
+              const isActive = isAboutPage
+                ? link.id === "about"
+                : isServicesPage
+                  ? link.id === "services"
+                  : isContactPage
+                    ? link.id === "contact"
+                    : link.id === "home";
               return (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
+                  onClick={(e) => handleNavClick(e, link)}
                   className={`block px-4 py-3 rounded-xl text-base font-semibold transition-all ${
                     isActive
                       ? "text-slate-950 bg-[#f5a623] font-bold shadow-md"
@@ -147,7 +154,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   }`}
                 >
                   {link.name}
-                </a>
+                </Link>
               );
             })}
           </div>

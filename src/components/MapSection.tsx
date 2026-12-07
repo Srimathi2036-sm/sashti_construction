@@ -12,10 +12,10 @@ import {
 
 export default function MapSection() {
   return (
-    <section id="location" className="w-full bg-slate-50 pt-10 sm:pt-12 lg:pt-14 relative overflow-hidden">
+    <section id="location" className="w-full bg-slate-50 py-12 sm:py-16 relative overflow-hidden">
       
       {/* 1. Header & Registered Contractor Badge */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -33,14 +33,14 @@ export default function MapSection() {
             className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight mb-3"
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
-            Visit Our Office & Project Headquarters
+            Visit Our Office &amp; Project Headquarters
           </h2>
 
           <p 
             className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
-            Conveniently located on Hasthampatti Main Road in the heart of Salem. Meet our senior architects and civil engineers to plan your dream building.
+            Conveniently located at Seelanaickenpatty in Salem. Meet our senior architects and civil engineers to plan your dream building.
           </p>
         </motion.div>
 
@@ -73,7 +73,7 @@ export default function MapSection() {
                 Sashti Construction
               </p>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Hasthampatti Main Road, Salem, Tamil Nadu - 636007, India
+                Seelanaickenpatty, Salem - 636201, Tamil Nadu, India
               </p>
             </div>
           </motion.div>
@@ -102,16 +102,10 @@ export default function MapSection() {
               </div>
               <div className="space-y-1 text-xs">
                 <a 
-                  href="tel:+919443200000"
+                  href="tel:+918098030257"
                   className="block font-bold text-slate-800 hover:text-[#e09210] transition-colors"
                 >
-                  +91 94432 00000
-                </a>
-                <a 
-                  href="tel:+919842712345"
-                  className="block font-bold text-slate-800 hover:text-[#e09210] transition-colors"
-                >
-                  +91 98427 12345
+                  +91 80980 30257
                 </a>
               </div>
             </div>
@@ -140,10 +134,10 @@ export default function MapSection() {
                 </h3>
               </div>
               <a 
-                href="mailto:sashticonstruction.salem@gmail.com"
+                href="mailto:sashticonstruction4@gmail.com"
                 className="text-xs font-bold text-slate-800 hover:text-[#e09210] transition-colors break-all block"
               >
-                sashticonstruction.salem@gmail.com
+                sashticonstruction4@gmail.com
               </a>
             </div>
           </motion.div>
@@ -179,19 +173,6 @@ export default function MapSection() {
 
         </div>
 
-      </div>
-
-      {/* 3. Full-Width Edge-to-Edge Map (Slightly Decreased Up and Down Height, Clean without Repeated Overlay) */}
-      <div className="w-full relative h-[290px] sm:h-[340px] lg:h-[380px] overflow-hidden border-t border-slate-200 bg-slate-100 shadow-inner">
-        {/* Google Maps Interactive Embed centered on Hasthampatti Main Road, Salem */}
-        <iframe
-          title="Sashti Construction Office Map Location in Salem"
-          src="https://maps.google.com/maps?q=Hasthampatti+Main+Road,+Salem,+Tamil+Nadu+636007&t=&z=16&ie=UTF8&iwloc=&output=embed"
-          className="w-full h-full border-0 filter contrast-[1.03] saturate-[1.05]"
-          loading="lazy"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-        />
       </div>
 
     </section>

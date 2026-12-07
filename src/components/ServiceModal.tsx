@@ -96,11 +96,11 @@ export default function ServiceModal({ service, onClose, onBookService }: Servic
               <ArrowRight className="w-4 h-4" />
             </button>
             <a
-              href="tel:+919443200000"
+              href="tel:+918098030257"
               className="w-full sm:w-auto py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4 text-[#e09210]" />
-              <span>Call +91 94432 00000</span>
+              <span>Call +91 80980 30257</span>
             </a>
           </div>
         </div>

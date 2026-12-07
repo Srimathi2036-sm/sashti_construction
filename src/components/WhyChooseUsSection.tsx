@@ -2,10 +2,10 @@
 
 import React from "react";
 import { CalendlyCarousel, CarouselItem } from "@/components/ui/connected-carousel";
-import { Sparkles, Phone, ArrowRight, ShieldCheck } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 interface WhyChooseUsSectionProps {
-  onOpenConsultation: () => void;
+  onOpenConsultation?: () => void;
 }
 
 const WHY_CHOOSE_ITEMS: CarouselItem[] = [
@@ -77,7 +77,7 @@ const WHY_CHOOSE_ITEMS: CarouselItem[] = [
   },
 ];
 
-export default function WhyChooseUsSection({ onOpenConsultation }: WhyChooseUsSectionProps) {
+export default function WhyChooseUsSection({}: WhyChooseUsSectionProps) {
   return (
     <section id="why-us" className="pt-10 sm:pt-12 md:pt-14 pb-20 lg:pb-28 bg-white relative overflow-hidden">
       
@@ -119,48 +119,6 @@ export default function WhyChooseUsSection({ onOpenConsultation }: WhyChooseUsSe
             autoPlayInterval={6000}
             pauseOnHover={true}
           />
-        </div>
-
-        {/* Highlight Callout Box */}
-        <div className="mt-14 bg-gradient-to-r from-amber-50 via-amber-100/40 to-slate-50 rounded-3xl p-6 sm:p-10 border border-amber-400/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1.5 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
-              <ShieldCheck className="w-4 h-4 text-[#e09210]" />
-              <span>Certified Civil Engineering Team in Salem</span>
-            </div>
-            <h4 
-              className="text-xl sm:text-2xl font-bold text-[#0a1931]"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              Looking for a dependable Construction Company in Salem?
-            </h4>
-            <p 
-              className="text-sm sm:text-base text-slate-600"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              Let our senior engineers inspect your plot and provide a free architectural plan & transparent cost estimation.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <button
-              onClick={onOpenConsultation}
-              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#f5a623] to-[#e09210] hover:from-[#ffb833] hover:to-[#f5a623] text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              <span>Book Consultation</span>
-              <ArrowRight className="w-4 h-4 inline-block ml-2 stroke-[3]" />
-            </button>
-
-            <a
-              href="tel:+919443200000"
-              className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-[#0a1931] font-bold text-sm border border-slate-300 shadow-sm transition-colors flex items-center gap-2"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              <Phone className="w-4 h-4 text-[#f5a623]" />
-              <span>Call Us</span>
-            </a>
-          </div>
         </div>
 
       </div>

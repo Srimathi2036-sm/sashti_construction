@@ -2,15 +2,16 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, Compass, HardHat, Sparkles, ArrowRight, Building2, Home } from "lucide-react";
 
 interface AboutSectionProps {
-  onOpenAboutModal: () => void;
-  onOpenConsultation: () => void;
+  onOpenAboutModal?: () => void;
+  onOpenConsultation?: () => void;
 }
 
-export default function AboutSection({ onOpenAboutModal, onOpenConsultation }: AboutSectionProps) {
+export default function AboutSection({}: AboutSectionProps) {
   return (
     <section id="about" className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden">
       {/* Decorative subtle backdrop elements */}
@@ -181,22 +182,15 @@ export default function AboutSection({ onOpenAboutModal, onOpenConsultation }: A
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                onClick={onOpenAboutModal}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0a1931] hover:bg-[#122b54] text-white font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5"
+            {/* Action Button: Centered Read More */}
+            <div className="flex justify-center">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0a1931] hover:bg-[#122b54] text-white font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5"
               >
-                <span>Know More About Us</span>
+                <span>Read More</span>
                 <ArrowRight className="w-4 h-4 text-[#f5a623]" />
-              </button>
-
-              <button
-                onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-slate-900 font-bold text-sm transition-colors"
-              >
-                <span>Discuss Your Project</span>
-              </button>
+              </Link>
             </div>
 
           </motion.div>

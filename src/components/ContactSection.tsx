@@ -25,24 +25,62 @@ export default function ContactSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
+
+  const validateName = (value: string) => {
+    const trimmed = value.trim();
+    if (!trimmed) return "Please enter your full name";
+    if (/\d/.test(trimmed)) return "Name does not contain number";
+    return undefined;
+  };
+
+  const validatePhone = (value: string) => {
+    if (!value.trim()) return "Please enter your mobile number";
+    if (/[^0-9]/.test(value)) return "Number does not contain character";
+    if (value.length !== 10) return "Enter 10 digit valid mobile number";
+    return undefined;
+  };
+
+  const handleNameChange = (val: string) => {
+    setFormData({ ...formData, name: val });
+    if (/\d/.test(val)) {
+      setErrors((prev) => ({ ...prev, name: "Name does not contain number" }));
+    } else {
+      setErrors((prev) => ({ ...prev, name: undefined }));
+    }
+  };
+
+  const handlePhoneChange = (val: string) => {
+    setFormData({ ...formData, phone: val });
+    if (/[^0-9]/.test(val)) {
+      setErrors((prev) => ({ ...prev, phone: "Number does not contain character" }));
+    } else if (val.length > 10) {
+      setErrors((prev) => ({ ...prev, phone: "Enter 10 digit valid mobile number" }));
+    } else {
+      setErrors((prev) => ({ ...prev, phone: undefined }));
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    // Simulate interactive submission
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-    }, 700);
-  };
-
-  const handleScrollToForm = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const input = document.getElementById("client-name-input");
-    if (input) {
-      input.focus();
-      input.scrollIntoView({ behavior: "smooth", block: "center" });
+    const nameError = validateName(formData.name);
+    const phoneError = validatePhone(formData.phone);
+    if (nameError || phoneError) {
+      setErrors({ name: nameError, phone: phoneError });
+      return;
     }
+    setErrors({});
+    const msg =
+      `Hello Sashti Construction! New Inquiry from Homepage:\n\n` +
+      `• Name: ${formData.name.trim()}\n` +
+      `• Phone: ${formData.phone.trim()}\n` +
+      `• Service: ${formData.service}\n` +
+      `• Location in Salem: ${formData.location.trim() || "Salem"}\n` +
+      `• Details: ${formData.message.trim() || "None"}`;
+    const waUrl = `https://wa.me/918098030257?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+    setSubmitting(false);
+    setSubmitted(true);
   };
 
   return (
@@ -98,19 +136,10 @@ export default function ContactSection() {
               Get immediate clarity on plot planning, estimated construction costs per sq. ft., or elevation designs.
             </p>
 
-            {/* Action Buttons: [Contact Us Today] & [Call Now] */}
+            {/* Action Button: Call Now */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                onClick={handleScrollToForm}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#F9AE2A] to-[#e09210] hover:from-[#ffbe42] hover:to-[#F9AE2A] text-neutral-950 font-black text-sm shadow-xl shadow-amber-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-              >
-                <span>Contact Us Today</span>
-                <Send className="w-4 h-4 text-neutral-950" />
-              </button>
-
               <a
-                href="tel:+919443200000"
+                href="tel:+918098030257"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-black/50 hover:bg-black/75 text-white font-bold text-sm border border-white/20 hover:border-[#F9AE2A]/50 backdrop-blur-md transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
@@ -153,7 +182,7 @@ export default function ContactSection() {
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
                     <a
-                      href={`https://wa.me/919443200000?text=${encodeURIComponent(
+                      href={`https://wa.me/918098030257?text=${encodeURIComponent(
                         `Hi Sashti Construction! I just submitted an inquiry on your website.\n\nName: ${formData.name}\nPhone: ${formData.phone}\nService: ${formData.service}\nLocation in Salem: ${formData.location}\nDetails: ${formData.message}`
                       )}`}
                       target="_blank"
@@ -183,7 +212,7 @@ export default function ContactSection() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Full Name */}
                     <div>
@@ -196,9 +225,16 @@ export default function ContactSection() {
                         required
                         placeholder="e.g. Ramesh Kumar"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#f5a623] focus:ring-1 focus:ring-[#f5a623] focus:bg-white text-sm transition-all"
+                        onChange={(e) => handleNameChange(e.target.value)}
+                        className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white text-sm transition-all ${
+                          errors.name
+                            ? "border-red-500 focus:border-red-500"
+                            : "border-slate-300 focus:border-[#f5a623] focus:ring-1 focus:ring-[#f5a623]"
+                        }`}
                       />
+                      {errors.name && (
+                        <p className="text-xs text-red-600 mt-1 font-semibold">{errors.name}</p>
+                      )}
                     </div>
 
                     {/* Phone Number */}
@@ -208,12 +244,20 @@ export default function ContactSection() {
                       </label>
                       <input
                         type="tel"
+                        inputMode="numeric"
                         required
-                        placeholder="e.g. 98420 12345"
+                        placeholder="10-digit mobile number"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#f5a623] focus:ring-1 focus:ring-[#f5a623] focus:bg-white text-sm transition-all"
+                        onChange={(e) => handlePhoneChange(e.target.value)}
+                        className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white text-sm transition-all ${
+                          errors.phone
+                            ? "border-red-500 focus:border-red-500"
+                            : "border-slate-300 focus:border-[#f5a623] focus:ring-1 focus:ring-[#f5a623]"
+                        }`}
                       />
+                      {errors.phone && (
+                        <p className="text-xs text-red-600 mt-1 font-semibold">{errors.phone}</p>
+                      )}
                     </div>
                   </div>
 

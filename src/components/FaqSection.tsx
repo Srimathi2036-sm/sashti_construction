@@ -3,10 +3,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronDown, HelpCircle, ArrowRight } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
 
 interface FaqSectionProps {
-  onOpenConsultation: () => void;
+  onOpenConsultation?: () => void;
 }
 
 const faqData = [
@@ -43,12 +43,12 @@ const faqData = [
   {
     number: "06",
     question: "How can I discuss my construction requirements?",
-    answer: "You can reach Sashti Construction via phone (+91 94432 00000), send a WhatsApp inquiry, or book an on-site consultation. Our senior civil team will visit your site in Salem and provide a comprehensive, transparent estimate.",
+    answer: "You can reach Sashti Construction via phone (+91 80980 30257), send a WhatsApp inquiry, or book an on-site consultation. Our senior civil team will visit your site in Salem and provide a comprehensive, transparent estimate.",
     category: "Process",
   },
 ];
 
-export default function FaqSection({ onOpenConsultation }: FaqSectionProps) {
+export default function FaqSection({}: FaqSectionProps) {
   // First item open by default
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -206,32 +206,6 @@ export default function FaqSection({ onOpenConsultation }: FaqSectionProps) {
                   </motion.div>
                 );
               })}
-            </div>
-
-            {/* Quick Consultation Ribbon at bottom of FAQ column */}
-            <div className="mt-8 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-left">
-                <h4 
-                  className="text-sm font-bold text-[#0a1931]"
-                  style={{ fontFamily: "'Outfit', sans-serif" }}
-                >
-                  Need plan sanctioning or elevation quotes?
-                </h4>
-                <p 
-                  className="text-xs text-slate-500 mt-0.5"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                >
-                  Schedule a direct site visit in Salem with our engineering team.
-                </p>
-              </div>
-
-              <button
-                onClick={onOpenConsultation}
-                className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0a1931] hover:bg-[#122b54] text-white font-bold text-xs transition-colors shadow-sm"
-              >
-                <span>Book Consultation</span>
-                <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
-              </button>
             </div>
 
           </div>

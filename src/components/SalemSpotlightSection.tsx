@@ -146,55 +146,70 @@ const salemAdvantages = [
 
 export default function SalemSpotlightSection({ onOpenConsultation }: SalemSpotlightSectionProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [cardsPerView, setCardsPerView] = useState(3);
-  const [cardStepWidth, setCardStepWidth] = useState(420);
+  const [stepWidth, setStepWidth] = useState(444);
+  const [maxOffsetPx, setMaxOffsetPx] = useState(980);
   const [isPaused, setIsPaused] = useState(false);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      if (width < 640) {
-        setCardsPerView(1);
-        setCardStepWidth(320);
-      } else if (width < 1024) {
-        setCardsPerView(2);
-        setCardStepWidth(380);
-      } else {
-        setCardsPerView(2.5);
-        setCardStepWidth(424);
-      }
+    const measureLayout = () => {
+      const vp = viewportRef.current;
+      const tr = trackRef.current;
+      if (!vp || !tr) return;
+
+      const firstCard = tr.firstElementChild as HTMLElement | null;
+      const gap = 24;
+      const nextStep = (firstCard?.offsetWidth || 420) + gap;
+      const nextMaxOffset = Math.max(0, tr.scrollWidth - vp.clientWidth);
+
+      setStepWidth(nextStep);
+      setMaxOffsetPx(nextMaxOffset);
+      const nextMaxIdx = Math.max(0, Math.ceil(nextMaxOffset / nextStep));
+      setCurrentIndex((prev) => Math.min(prev, nextMaxIdx));
     };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+
+    measureLayout();
+    const ro = new ResizeObserver(() => measureLayout());
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    if (trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener("resize", measureLayout);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measureLayout);
+    };
   }, []);
 
-  const maxIndex = Math.max(0, projectHighlights.length - Math.floor(cardsPerView));
+  const maxIndex = Math.max(0, Math.ceil(maxOffsetPx / stepWidth));
+  const currentOffsetX = Math.min(currentIndex * stepWidth, maxOffsetPx);
+  const isAtStart = currentIndex <= 0;
+  const isAtEnd = currentIndex >= maxIndex;
 
-  // Automatic Movement Animation (slides automatically every 3.8s, pauses smoothly on user hover)
+  // Automatic Movement Animation (stops cleanly at the end instead of wrapping back)
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || isAtEnd) return;
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+      setCurrentIndex((prev) => (prev >= maxIndex ? maxIndex : prev + 1));
     }, 3800);
     return () => clearInterval(interval);
-  }, [isPaused, maxIndex]);
+  }, [isPaused, isAtEnd, maxIndex]);
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : maxIndex));
+    if (isAtStart) return;
+    setCurrentIndex((prev) => Math.max(0, prev - 1));
   };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
+    if (isAtEnd) return;
+    setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
   };
 
   const handleDragEnd = (_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     const threshold = 40;
-    if (info.offset.x < -threshold) {
-      setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
-    } else if (info.offset.x > threshold) {
-      setCurrentIndex((prev) => (prev > 0 ? prev - 1 : maxIndex));
+    if (info.offset.x < -threshold && !isAtEnd) {
+      setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
+    } else if (info.offset.x > threshold && !isAtStart) {
+      setCurrentIndex((prev) => Math.max(0, prev - 1));
     }
   };
 
@@ -249,26 +264,39 @@ export default function SalemSpotlightSection({ onOpenConsultation }: SalemSpotl
           {/* Sharp-Cornered Left & Right Controls */}
           <div className="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
             <button
+              type="button"
               onClick={handlePrev}
+              disabled={isAtStart}
               aria-label="Previous Project Card"
-              className="w-10 h-10 rounded-none border border-slate-300 bg-white hover:bg-[#F9AE2A] text-slate-800 hover:text-slate-950 flex items-center justify-center transition-all shadow-xs hover:shadow cursor-pointer"
+              className={`w-10 h-10 rounded-none border flex items-center justify-center transition-all shadow-xs ${
+                isAtStart
+                  ? "border-slate-200 bg-slate-100 text-slate-300 cursor-not-allowed opacity-60"
+                  : "border-slate-300 bg-white hover:bg-[#F9AE2A] text-slate-800 hover:text-slate-950 hover:shadow cursor-pointer"
+              }`}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
             <button
+              type="button"
               onClick={handleNext}
+              disabled={isAtEnd}
               aria-label="Next Project Card"
-              className="w-10 h-10 rounded-none border border-slate-300 bg-white hover:bg-[#F9AE2A] text-slate-800 hover:text-slate-950 flex items-center justify-center transition-all shadow-xs hover:shadow cursor-pointer"
+              className={`w-10 h-10 rounded-none border flex items-center justify-center transition-all shadow-xs ${
+                isAtEnd
+                  ? "border-slate-200 bg-slate-100 text-slate-300 cursor-not-allowed opacity-60"
+                  : "border-slate-300 bg-white hover:bg-[#F9AE2A] text-slate-800 hover:text-slate-950 hover:shadow cursor-pointer"
+              }`}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* 2. Spacious Content Cards with Sharp Corners & Automatic Movement Animation */}
-        <div 
-          className="overflow-hidden pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 select-none"
+        {/* 2. Spacious Content Cards with Sharp Corners (Flush End Alignment, No Trailing Gap) */}
+        <div
+          ref={viewportRef}
+          className="overflow-hidden pb-4 pt-1 select-none"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -276,14 +304,14 @@ export default function SalemSpotlightSection({ onOpenConsultation }: SalemSpotl
             ref={trackRef}
             drag="x"
             dragConstraints={{
-              left: -(maxIndex * cardStepWidth),
+              left: -maxOffsetPx,
               right: 0,
             }}
-            dragElastic={0.12}
+            dragElastic={0.08}
             onDragEnd={handleDragEnd}
-            animate={{ x: -(currentIndex * cardStepWidth) }}
+            animate={{ x: -currentOffsetX }}
             transition={{ type: "spring", stiffness: 220, damping: 26 }}
-            className="flex gap-6 cursor-grab active:cursor-grabbing"
+            className="flex gap-6 w-max cursor-grab active:cursor-grabbing"
           >
             {projectHighlights.map((project) => {
               const BadgeIcon = project.badgeIcon;

@@ -2,327 +2,228 @@
 
 import React from "react";
 import Image from "next/image";
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  ArrowUp,
-  MessageSquare,
-  Clock,
-  ShieldCheck
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 interface FooterProps {
   onOpenConsultation?: () => void;
 }
 
 export default function Footer({ onOpenConsultation }: FooterProps) {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      const topOffset = 85;
-      const elementPosition = el.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
-    <footer className="relative bg-transparent pt-0 overflow-hidden">
-      
-      {/* 1. Organic Flowing Wave Top SVG (#031A3E requested) */}
-      <div className="w-full overflow-hidden leading-none -mb-1 pointer-events-none">
-        <svg 
-          viewBox="0 0 1440 120" 
-          fill="none" 
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-14 sm:h-20 lg:h-28 text-[#031A3E] preserve-3d" 
-          preserveAspectRatio="none"
-        >
-          <path 
-            d="M0,45 C280,120 440,5 740,55 C1040,105 1200,15 1440,65 L1440,120 L0,120 Z" 
-            fill="currentColor" 
-          />
-        </svg>
-      </div>
-
-      {/* 2. Main Deep Ocean/Navy Footer Body (#031A3E) */}
-      <div className="bg-[#031A3E] text-slate-200 relative z-10 pt-8 sm:pt-12 pb-14 sm:pb-16">
+    <footer className="bg-[#031A3E] text-slate-300 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-8">
         
-        {/* Subtle interior ambient glow */}
-        <div className="absolute top-1/4 right-10 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Multi-Column Layout Matching Reference Design */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-12">
           
-          {/* Top Brand Banner */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-8 mb-10 border-b border-white/10 gap-4">
-            <div className="flex items-center gap-3">
-              <div className="relative w-12 h-12 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+          {/* Column 1: Logo, Tagline & Golden Pill CTA */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-block focus:outline-none">
+              <div className="bg-white rounded-xl px-3 py-2 shadow-lg inline-flex items-center justify-center">
                 <Image
                   src="/images/logo.png"
                   alt="Sashti Construction Logo"
-                  width={40}
-                  height={40}
-                  className="object-contain"
+                  width={150}
+                  height={48}
+                  className="h-9 sm:h-10 w-auto object-contain"
                 />
               </div>
-              <div>
-                <h3 
-                  className="text-xl sm:text-2xl font-black text-white tracking-tight uppercase"
-                  style={{ fontFamily: "'Outfit', sans-serif" }}
+            </Link>
+
+            <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed max-w-xs">
+              Building your vision with quality and excellence. Trusted residential, commercial, and interior construction in Salem.
+            </p>
+
+            {onOpenConsultation ? (
+              <button
+                type="button"
+                onClick={onOpenConsultation}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F9AE2A] hover:bg-[#ffba42] text-slate-950 font-bold text-xs shadow-md transition-all transform hover:-translate-y-0.5 cursor-pointer"
+              >
+                <span>Start Your Project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F9AE2A] hover:bg-[#ffba42] text-slate-950 font-bold text-xs shadow-md transition-all transform hover:-translate-y-0.5"
+              >
+                <span>Start Your Project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
+          </div>
+
+          {/* Column 2: Company */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4
+              className="text-sm font-bold text-white tracking-wide"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              Company
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-300">
+              <li>
+                <Link href="/" className="hover:text-[#F9AE2A] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-[#F9AE2A] transition-colors">
+                  About us
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-[#F9AE2A] transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#F9AE2A] transition-colors">
+                  Contact us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Services */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4
+              className="text-sm font-bold text-white tracking-wide"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              Services
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-300">
+              <li>
+                <Link
+                  href="/services/building-construction"
+                  className="hover:text-[#F9AE2A] transition-colors"
                 >
-                  SASHTI CONSTRUCTION
-                </h3>
-                <p className="text-[11px] font-bold tracking-widest text-[#F9AE2A] uppercase">
-                  BUILDING YOUR VISION WITH QUALITY & EXCELLENCE • SALEM
-                </p>
-              </div>
-            </div>
-            
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
-              <ShieldCheck className="w-4 h-4 text-[#F9AE2A]" />
-              <span>Government Registered Contractors • Salem, TN</span>
-            </div>
+                  Building Construction
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/residential-construction"
+                  className="hover:text-[#F9AE2A] transition-colors"
+                >
+                  Residential Construction
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/commercial-construction"
+                  className="hover:text-[#F9AE2A] transition-colors"
+                >
+                  Commercial Construction
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/interior-designing"
+                  className="hover:text-[#F9AE2A] transition-colors"
+                >
+                  Interior Designing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/"
+                  className="hover:text-[#F9AE2A] transition-colors"
+                >
+                  Building Contractors
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* EXACTLY 3 Sections Requested: Company, Services, Address */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 items-start">
-            
-            {/* Section 1: COMPANY (Home, About Us, Services, Contact Us) */}
-            <div className="space-y-4">
-              <h4 
-                className="text-sm font-bold text-[#F9AE2A] uppercase tracking-wider pb-2 border-b border-white/10"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
+          {/* Column 4: Contacts (Email ID, Phone Number & Address) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4
+              className="text-sm font-bold text-white tracking-wide"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              Contact Us
+            </h4>
+            <div className="space-y-3 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              <a
+                href="mailto:sashticonstruction4@gmail.com"
+                className="hover:text-[#F9AE2A] transition-colors block break-all"
               >
-                COMPANY
-              </h4>
-              <ul className="space-y-3 text-sm text-slate-300">
-                <li>
-                  <a 
-                    href="#home" 
-                    onClick={(e) => handleScrollTo(e, "home")}
-                    className="hover:text-[#F9AE2A] transition-colors inline-flex items-center gap-2"
-                  >
-                    <span>Home</span>
-                  </a>
-                </li>
-                <li>
-                  <a 
-                    href="#about" 
-                    onClick={(e) => handleScrollTo(e, "about")}
-                    className="hover:text-[#F9AE2A] transition-colors inline-flex items-center gap-2"
-                  >
-                    <span>About Us</span>
-                  </a>
-                </li>
-                <li>
-                  <a 
-                    href="#services" 
-                    onClick={(e) => handleScrollTo(e, "services")}
-                    className="hover:text-[#F9AE2A] transition-colors inline-flex items-center gap-2"
-                  >
-                    <span>Services</span>
-                  </a>
-                </li>
-                <li>
-                  <a 
-                    href="#contact" 
-                    onClick={(e) => handleScrollTo(e, "contact")}
-                    className="hover:text-[#F9AE2A] transition-colors inline-flex items-center gap-2"
-                  >
-                    <span>Contact Us</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
+                sashticonstruction4@gmail.com
+              </a>
 
-            {/* Section 2: SERVICES (All Services) */}
-            <div className="space-y-4">
-              <h4 
-                className="text-sm font-bold text-[#F9AE2A] uppercase tracking-wider pb-2 border-b border-white/10"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                SERVICES
-              </h4>
-              <ul className="space-y-2.5 text-sm text-slate-300">
-                {[
-                  "Building Construction",
-                  "Residential Building Construction",
-                  "Commercial Building Construction",
-                  "Interior Designing",
-                  "Architectural Planning",
-                  "2D & 3D Elevation Planning",
-                  "Structural Engineering & Renovation"
-                ].map((serviceName, idx) => (
-                  <li key={idx}>
-                    <a 
-                      href="#services" 
-                      onClick={(e) => handleScrollTo(e, "services")}
-                      className="hover:text-[#F9AE2A] transition-colors block text-xs sm:text-sm"
-                    >
-                      {serviceName}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Section 3: ADDRESS */}
-            <div className="space-y-4">
-              <h4 
-                className="text-sm font-bold text-[#F9AE2A] uppercase tracking-wider pb-2 border-b border-white/10"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                ADDRESS
-              </h4>
-              
-              <div className="space-y-3.5 text-xs sm:text-sm text-slate-300">
-                {/* Office Location */}
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#F9AE2A] shrink-0 mt-1" />
-                  <div className="leading-relaxed">
-                    <p className="font-bold text-white">Sashti Construction</p>
-                    <p>Hasthampatti Main Road, Salem, Tamil Nadu - 636007, India</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">(Opposite to District Collectorate Road junction)</p>
-                  </div>
-                </div>
-
-                {/* Phone & WhatsApp */}
-                <div className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#F9AE2A] shrink-0 mt-1" />
-                  <div>
-                    <a 
-                      href="tel:+919443200000" 
-                      className="hover:text-[#F9AE2A] transition-colors font-semibold text-white block"
-                    >
-                      +91 94432 00000
-                    </a>
-                    <a 
-                      href="tel:+919842712345" 
-                      className="hover:text-[#F9AE2A] transition-colors text-slate-300 block text-xs"
-                    >
-                      +91 98427 12345
-                    </a>
-                  </div>
-                </div>
-
-                {/* Email Address */}
-                <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#F9AE2A] shrink-0" />
-                  <a 
-                    href="mailto:sashticonstruction.salem@gmail.com" 
-                    className="hover:text-[#F9AE2A] transition-colors text-xs sm:text-sm text-slate-300 break-all"
-                  >
-                    sashticonstruction.salem@gmail.com
-                  </a>
-                </div>
-
-                {/* Working Hours */}
-                <div className="flex items-start gap-2.5 pt-1">
-                  <Clock className="w-4 h-4 text-[#F9AE2A] shrink-0 mt-0.5" />
-                  <div className="text-xs text-slate-400">
-                    <p className="text-slate-300 font-medium">Mon – Sat: 9:00 AM – 7:30 PM</p>
-                    <p className="text-[11px]">Sunday: Prior appointment site visits only</p>
-                  </div>
-                </div>
-
+              <div className="flex flex-wrap items-center gap-1.5">
+                <a
+                  href="tel:+918098030257"
+                  className="hover:text-[#F9AE2A] transition-colors"
+                >
+                  +91 80980 30257
+                </a>
               </div>
-            </div>
 
+              <p className="text-slate-300 leading-relaxed">
+                Sashti Construction, Seelanaickenpatty, Salem - 636201, Tamil Nadu, India
+              </p>
+            </div>
           </div>
 
         </div>
 
-      </div>
+        {/* Bottom Copyright & 3 Social Media Icons Bar (Matching Reference Image) */}
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-slate-400 text-center sm:text-left">
+            © 2026 Sashti Construction. All rights reserved.
+          </p>
 
-      {/* 3. Bottom Accent Bar (#F9AE2A) with Avatar on Left, Centered Copyright, Circular Icons on Right (Matches Image 1) */}
-      <div className="relative bg-[#F9AE2A] text-slate-950 z-20 py-3.5 px-4 sm:px-6 lg:px-8 border-t border-amber-400">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-          
-          {/* Left Avatar Circle (matches Image 1) */}
-          <div className="w-8 h-8 rounded-full bg-[#031A3E] text-white flex items-center justify-center font-bold text-xs shadow-md shrink-0">
-            S
-          </div>
-
-          {/* Centered Copyright text (matches Image 1) */}
-          <div className="text-xs text-center md:text-left text-slate-950 font-bold">
-            © 2026 <strong className="text-black">Sashti Construction</strong>. Salem, Tamil Nadu. All rights reserved.
-          </div>
-
-          {/* Circular Dark Icons on Right (Matches Image 1) */}
-          <div className="flex items-center gap-2.5">
-            {/* LinkedIn */}
-            <a 
-              href="https://linkedin.com" 
-              target="_blank" 
+          {/* 3 Social Media Icons: Instagram, WhatsApp, Facebook */}
+          <div className="flex items-center gap-4">
+            {/* Instagram */}
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="w-8 h-8 rounded-full bg-[#031A3E] hover:bg-black text-white hover:text-[#F9AE2A] flex items-center justify-center font-bold text-xs transition-all shadow-md transform hover:-translate-y-1"
+              aria-label="Instagram"
+              className="text-[#E4405F] hover:scale-110 transition-transform"
             >
-              in
-            </a>
-
-            {/* Twitter / X */}
-            <a 
-              href="https://twitter.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              aria-label="Twitter / X"
-              className="w-8 h-8 rounded-full bg-[#031A3E] hover:bg-black text-white hover:text-[#F9AE2A] flex items-center justify-center font-bold text-xs transition-all shadow-md transform hover:-translate-y-1"
-            >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
               </svg>
             </a>
 
-            {/* YouTube */}
-            <a 
-              href="https://youtube.com" 
-              target="_blank" 
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/918098030257"
+              target="_blank"
               rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="w-8 h-8 rounded-full bg-[#031A3E] hover:bg-black text-white hover:text-[#F9AE2A] flex items-center justify-center font-bold text-xs transition-all shadow-md transform hover:-translate-y-1"
+              aria-label="WhatsApp"
+              className="text-[#25D366] hover:scale-110 transition-transform"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.438-.531.078-1.203.109-1.953-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.531-5.375-4.734-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.641.891 2.172.969 2.328.078.156.125.344.031.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.313.844 1.391 1.797 2.25 1.234 1.109 2.281 1.453 2.594 1.609.328.156.516.141.703-.078.188-.219.813-.953 1.031-1.281.219-.328.438-.281.734-.172.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.125.078.766-.172 1.469z" />
               </svg>
             </a>
 
-            {/* Message / Chat Icon */}
-            <a 
-              href="#contact" 
-              onClick={(e) => handleScrollTo(e, "contact")}
-              aria-label="Contact Message"
-              className="w-8 h-8 rounded-full bg-[#031A3E] hover:bg-black text-white hover:text-[#F9AE2A] flex items-center justify-center font-bold text-xs transition-all shadow-md transform hover:-translate-y-1"
+            {/* Facebook */}
+            <a
+              href="https://www.facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-[#1877F2] hover:scale-110 transition-transform"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
             </a>
-
-            {/* Back to top button */}
-            <button
-              onClick={scrollToTop}
-              aria-label="Scroll to Top"
-              className="w-8 h-8 rounded-full bg-[#031A3E] hover:bg-black text-[#F9AE2A] hover:text-white flex items-center justify-center transition-all ml-1 shadow-md"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
           </div>
-
         </div>
-      </div>
 
+      </div>
     </footer>
   );
 }

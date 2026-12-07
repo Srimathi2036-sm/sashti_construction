@@ -154,13 +154,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
           </button>
 
           <a
-            href="tel:+919443200000"
+            href="tel:+918098030257"
             onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs border border-white/20 backdrop-blur-md transition-colors"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             <PhoneCall className="w-3.5 h-3.5 text-[#f5a623]" />
-            <span>Call +91 94432 00000</span>
+            <span>Call +91 80980 30257</span>
           </a>
         </div>
       </div>
@@ -270,73 +270,6 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
           </div>
 
         </div>
-      </section>
-
-      {/* 2. Full-Width Connector Banner (Decreased Depth, Changed Background Image, Touches Both Ends Seamlessly) */}
-      <section className="w-full relative overflow-hidden bg-slate-950 text-white">
-        
-        {/* Changed Background Real Estate Image: Luxury Villa at Dusk */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/service-villa-luxury.jpg"
-            alt="Luxury Villa Architectural Construction in Salem"
-            fill
-            className="object-cover object-center scale-105"
-            priority
-          />
-          {/* Subtle Dark Vignette & Tint - allows villa architecture and warm lights to shine through */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/85" />
-          <div className="absolute inset-0 bg-[#050d1a]/30" />
-        </div>
-
-        {/* Centered Content with slightly decreased depth */}
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 md:py-8 text-center flex flex-col items-center">
-          
-          {/* Tagline */}
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[#f5a623] text-xs font-bold uppercase tracking-wider mb-2 backdrop-blur-md">
-            <Sparkles className="w-3 h-3" />
-            <span>Turnkey Construction Expertise</span>
-          </div>
-
-          {/* Title */}
-          <h3 
-            className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-tight mb-2 drop-shadow-xl"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
-          >
-            Have a custom or multi-phase construction project in Salem?
-          </h3>
-
-          {/* Paragraph */}
-          <p 
-            className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl mb-4 drop-shadow-md"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            We provide integrated architectural planning, 3D views, structural validation, and on-site execution with milestone-based billing.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={() => onSelectService(servicesData[0])}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#f5a623] to-[#e09210] hover:from-[#ffb833] hover:to-[#f5a623] text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              <span>Get Custom Project Estimate</span>
-              <ArrowRight className="w-4 h-4 text-slate-950 stroke-[3]" />
-            </button>
-
-            <a
-              href="tel:+919443200000"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black/60 hover:bg-black/80 text-white font-bold text-xs sm:text-sm border border-white/25 backdrop-blur-md transition-colors"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              <PhoneCall className="w-4 h-4 text-[#f5a623]" />
-              <span>Call +91 94432 00000</span>
-            </a>
-          </div>
-
-        </div>
-
       </section>
     </>
   );

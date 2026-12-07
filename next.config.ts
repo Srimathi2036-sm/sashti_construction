@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   output: "export",
   images: {
     unoptimized: true,
+    qualities: [75, 95, 100],
   },
   turbopack: {
     rules: {

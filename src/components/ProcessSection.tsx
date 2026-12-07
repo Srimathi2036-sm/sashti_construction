@@ -3,10 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Sparkles, Check, ArrowRight } from "lucide-react";
+import { Sparkles, Check } from "lucide-react";
 
 interface ProcessSectionProps {
-  onOpenConsultation: () => void;
+  onOpenConsultation?: () => void;
 }
 
 // 8 Sashti Construction Process Steps (Our Authentic Construction Workflow in Salem)
@@ -85,7 +85,7 @@ const processSteps = [
   },
 ];
 
-export default function ProcessSection({ onOpenConsultation }: ProcessSectionProps) {
+export default function ProcessSection({}: ProcessSectionProps) {
   return (
     <section id="process" className="py-20 lg:py-28 bg-[#faf8f5] relative overflow-hidden">
       
@@ -328,18 +328,6 @@ export default function ProcessSection({ onOpenConsultation }: ProcessSectionPro
             })}
           </div>
 
-        </div>
-
-        {/* Bottom CTA Button */}
-        <div className="mt-16 sm:mt-20 text-center">
-          <button
-            onClick={onOpenConsultation}
-            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-[#F9AE2A] text-white hover:text-slate-950 font-bold text-sm shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            <span>Start Step 01 With Our Engineers</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </div>
 
       </div>

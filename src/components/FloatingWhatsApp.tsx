@@ -8,7 +8,7 @@ export default function FloatingWhatsApp() {
     <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/919443200000?text=Hello%20Sashti%20Construction,%20I%20would%20like%20to%20know%20more%20about%20your%20construction%20and%20design%20services%20in%20Salem."
+        href="https://wa.me/918098030257?text=Hello%20Sashti%20Construction,%20I%20would%20like%20to%20know%20more%20about%20your%20construction%20and%20design%20services%20in%20Salem."
         target="_blank"
         rel="noopener noreferrer"
         className="w-13 h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 border-2 border-white group relative"
@@ -24,7 +24,7 @@ export default function FloatingWhatsApp() {
 
       {/* Direct Phone Floating Button (mobile friendly) */}
       <a
-        href="tel:+919443200000"
+        href="tel:+918098030257"
         className="w-13 h-13 rounded-full bg-gradient-to-r from-[#f5a623] to-[#e09210] text-slate-950 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 border-2 border-white group relative md:hidden"
         aria-label="Call Sashti Construction"
       >

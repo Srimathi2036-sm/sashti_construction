@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -109,19 +110,6 @@ export default function HeroCarousel({ onOpenConsultation }: HeroCarouselProps) 
     return () => observer.disconnect();
   }, []);
 
-  const handleScrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const topOffset = 85;
-      const elementPosition = el.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
     <>
       {/* 1. Hero Carousel Section - Increased size, razor sharp clarity */}
@@ -221,14 +209,14 @@ export default function HeroCarousel({ onOpenConsultation }: HeroCarouselProps) 
                 <div className="flex flex-wrap items-center gap-4">
                   
                   {/* Button 1: Explore Our Services */}
-                  <button
-                    onClick={() => handleScrollTo("services")}
+                  <Link
+                    href="/services"
                     className="rounded-none inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-gradient-to-r from-[#f5a623] to-[#e09210] hover:from-[#ffb833] hover:to-[#f5a623] text-slate-950 font-black text-sm shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 tracking-wide border-b-2 border-amber-600"
                     style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                   >
                     <span>Explore Our Services</span>
                     <ArrowRight className="w-4 h-4 text-slate-950 stroke-[3]" />
-                  </button>
+                  </Link>
 
                   {/* Button 2: Get a Free Consultation */}
                   <button

@@ -44,11 +44,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${outfit.variable} ${plusJakartaSans.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`scroll-smooth ${outfit.variable} ${plusJakartaSans.variable}`}
+    >
       <head>
         <link rel="icon" href="/images/logo.png" />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950 font-sans">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950 font-sans"
+      >
         {children}
       </body>
     </html>
