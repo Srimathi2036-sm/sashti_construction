@@ -49,47 +49,47 @@ export default function AboutPage() {
     {
       title: "Building Construction",
       image: "/images/service-construction.jpg",
-      href: "/services/building-construction",
+      href: "/building-construction-company-salem/",
     },
     {
       title: "Residential Construction",
       image: "/images/realestate-villa.jpg",
-      href: "/services/residential-construction",
+      href: "/residential-construction-company-salem/",
     },
     {
       title: "Commercial Construction",
       image: "/images/hero-commercial.jpg",
-      href: "/services/commercial-construction",
+      href: "/commercial-construction-company-salem/",
     },
     {
       title: "Interior Designing",
       image: "/images/service-interior-modular.jpg",
-      href: "/services/interior-designing",
+      href: "/interior-design-construction-company-salem/",
     },
     {
       title: "Building Contractors",
       image: "/images/service-engineer-salem.jpg",
-      href: "/services/building-contractors",
+      href: "/services/building-contractors/",
     },
     {
       title: "Architectural Planning",
       image: "/images/service-architectural.jpg",
-      href: "/services/architectural-planning",
+      href: "/services/architectural-planning/",
     },
     {
       title: "2D Planning",
       image: "/images/service-elevation.jpg",
-      href: "/services/2d-planning",
+      href: "/services/2d-planning/",
     },
     {
       title: "3D Planning",
       image: "/images/hero-clarity-3.jpg",
-      href: "/services/3d-planning",
+      href: "/services/3d-planning/",
     },
     {
       title: "Vastu Planning",
       image: "/images/service-villa-luxury.jpg",
-      href: "/services/vastu-planning",
+      href: "/services/vastu-planning/",
     },
   ];
 
@@ -763,7 +763,7 @@ export default function AboutPage() {
 
             <div className="pt-4 flex items-center justify-center">
               <Link
-                href="/contact"
+                href="/contact-us/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-none bg-[#031A3E] hover:bg-slate-900 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl transition-all transform hover:-translate-y-0.5 cursor-pointer"
               >
                 <span>Contact Us Today to Discuss Your Project</span>

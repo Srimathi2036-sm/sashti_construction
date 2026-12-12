@@ -188,7 +188,7 @@ export default function BuildingConstructionPage() {
           eyebrow="Build Your Dream Home with the Right Construction Partner"
           titlePrefix="Building Construction"
           titleHighlight="Company in Salem"
-          description="Planning to build your dream home, villa or commercial property? Sashti Construction is a Building Construction Company in Salem helping customers plan their construction projects based on their requirements, budget, property dimensions and design preferences. From understanding your building needs to planning the construction work, we focus on creating functional spaces with careful attention to project requirements."
+          description="Planning to build your dream home, villa or commercial property? Sashti Construction is a Building Construction Company in Salem helping customers plan their construction projects based on their requirements, budget, property dimensions and design preferences."
           backgroundImage="/images/service-construction.jpg"
           imageAlt="Building Construction Company in Salem - Sashti Construction"
           slides={[
@@ -614,7 +614,7 @@ export default function BuildingConstructionPage() {
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/contact"
+                href="/contact-us/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-4 bg-[#031A3E] hover:bg-slate-900 text-white font-black text-xs sm:text-[13px] uppercase tracking-wider shadow-xl transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
                 <span>REQUEST YOUR CONSTRUCTION QUOTATION</span>

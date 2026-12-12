@@ -56,7 +56,7 @@ const constructionServices: DetailedServiceItem[] = [
     image: "/images/service-construction.jpg",
     buttonLabel: "LEARN MORE ABOUT BUILDING CONSTRUCTION",
     buttonText: "LEARN MORE ABOUT BUILDING CONSTRUCTION",
-    detailHref: "/services/building-construction",
+    detailHref: "/building-construction-company-salem/",
     description:
       "Planning to build a new property? Our building construction services cover construction requirements for residential and commercial buildings. We consider project specifications, structural requirements, space utilization, materials and finishing preferences to help develop buildings suited to your requirements. Whether you are constructing a new plot or planning a building for future use, we can discuss your project requirements and suitable construction solutions.",
     paragraphs: [
@@ -80,7 +80,7 @@ const constructionServices: DetailedServiceItem[] = [
     image: "/images/realestate-villa.jpg",
     buttonLabel: "LEARN MORE ABOUT RESIDENTIAL CONSTRUCTION",
     buttonText: "LEARN MORE ABOUT RESIDENTIAL CONSTRUCTION",
-    detailHref: "/services/residential-construction",
+    detailHref: "/residential-construction-company-salem/",
     description:
       "Build a home that reflects your lifestyle, preferences and family requirements. Our residential construction services cater to independent houses, villas and other residential properties. We consider layout planning, room arrangements, ventilation, natural lighting, space utilization and practical requirements to help create comfortable living spaces. From planning a new house to discussing construction requirements, we help you explore solutions suited to your expectations.",
     paragraphs: [
@@ -104,7 +104,7 @@ const constructionServices: DetailedServiceItem[] = [
     image: "/images/service-commercial-modern.jpg",
     buttonLabel: "LEARN MORE ABOUT COMMERCIAL CONSTRUCTION",
     buttonText: "LEARN MORE ABOUT COMMERCIAL CONSTRUCTION",
-    detailHref: "/services/commercial-construction",
+    detailHref: "/commercial-construction-company-salem/",
     description:
       "Commercial spaces need to support business operations, customer accessibility and daily functionality. We provide commercial construction solutions for offices, shops and other business properties. Our approach considers the intended purpose of the building, layout requirements, available space and functional needs to help develop suitable commercial properties.",
     paragraphs: [
@@ -128,7 +128,7 @@ const constructionServices: DetailedServiceItem[] = [
     image: "/images/service-interior-modular.jpg",
     buttonLabel: "LEARN MORE ABOUT INTERIOR DESIGNING",
     buttonText: "LEARN MORE ABOUT INTERIOR DESIGNING",
-    detailHref: "/services/interior-designing",
+    detailHref: "/interior-design-construction-company-salem/",
     description:
       "Create interiors that combine functionality, comfort and visual appeal. Our interior designing services cover residential and commercial spaces, with consideration for furniture arrangements, lighting, colour combinations, storage solutions and available space. Whether you are designing a new property or improving an existing space, we help you explore interior solutions that match your preferences and practical needs.",
     paragraphs: [
@@ -155,7 +155,7 @@ const designPlanningServices: DetailedServiceItem[] = [
     image: "/images/service-engineer-salem.jpg",
     buttonLabel: "LEARN MORE ABOUT BUILDING CONTRACTORS",
     buttonText: "LEARN MORE ABOUT BUILDING CONTRACTORS",
-    detailHref: "/services/building-contractors",
+    detailHref: "/services/building-contractors/",
     description:
       "Construction requires coordination, planning and attention to project specifications. Our building contractor services support construction requirements through project coordination, supervision, workmanship considerations and communication. We discuss the scope of work and project expectations to help customers understand the construction requirements and plan their building projects more effectively.",
     paragraphs: [
@@ -585,7 +585,7 @@ export default function ServicesPage() {
       ],
       ctaLabel: meta?.ctaLabel || "Explore",
       onAction: () => {
-        router.push(service.detailHref || `/services/${service.id}`);
+        router.push(service.detailHref || `/services/${service.id}/`);
       },
     };
   });
@@ -760,7 +760,7 @@ export default function ServicesPage() {
               {allServices.map((srv, idx) => (
                 <Link
                   key={srv.id}
-                  href={srv.detailHref || `/services/${srv.id}`}
+                  href={srv.detailHref || `/services/${srv.id}/`}
                   className={`${bentoSpanClasses[idx] || "col-span-1"} min-h-[260px] md:min-h-[300px] bg-slate-900 rounded-2xl relative overflow-hidden group shadow-md hover:shadow-2xl transition-all border border-slate-200 hover:border-amber-400 block`}
                 >
                   <Image
@@ -1237,7 +1237,7 @@ export default function ServicesPage() {
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/contact"
+                href="/contact-us/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-4 bg-[#031A3E] hover:bg-slate-900 text-white font-black text-xs sm:text-[13px] uppercase tracking-wider shadow-xl transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
                 <span>ENQUIRE ABOUT OUR SERVICES</span>

@@ -14,9 +14,15 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const isAboutPage = pathname === "/about";
-  const isServicesPage = pathname?.startsWith("/services") ?? false;
-  const isContactPage = pathname === "/contact";
+  const isAboutPage = pathname?.startsWith("/about-us") ?? false;
+  const isServicesPage =
+    (pathname?.startsWith("/services") ||
+      pathname?.startsWith("/building-construction-company-salem") ||
+      pathname?.startsWith("/residential-construction-company-salem") ||
+      pathname?.startsWith("/commercial-construction-company-salem") ||
+      pathname?.startsWith("/interior-design-construction-company-salem")) ??
+    false;
+  const isContactPage = pathname?.startsWith("/contact-us") ?? false;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,9 +36,9 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
 
   const navLinks = [
     { name: "Home", href: "/", id: "home" },
-    { name: "About us", href: "/about", id: "about" },
-    { name: "Services", href: "/services", id: "services" },
-    { name: "Contact us", href: "/contact", id: "contact" },
+    { name: "About us", href: "/about-us/", id: "about" },
+    { name: "Services", href: "/services/", id: "services" },
+    { name: "Contact us", href: "/contact-us/", id: "contact" },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof navLinks[0]) => {
@@ -47,7 +53,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
     } else if (isAboutPage && link.id === "about") {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (pathname === "/services" && link.id === "services") {
+    } else if ((pathname === "/services" || pathname === "/services/") && link.id === "services") {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (isContactPage && link.id === "contact") {

@@ -152,7 +152,7 @@ export default function AboutSection({}: AboutSectionProps) {
             {/* Action Button: Centered Read More */}
             <div className="flex justify-center">
               <Link
-                href="/about"
+                href="/about-us/"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0a1931] hover:bg-[#122b54] text-white font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5"
               >
                 <span>Know More About Us</span>

@@ -210,7 +210,7 @@ export default function HeroCarousel({ onOpenConsultation }: HeroCarouselProps) 
                   
                   {/* Button 1: Explore Our Services */}
                   <Link
-                    href="/services"
+                    href="/services/"
                     className="rounded-none inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-gradient-to-r from-[#f5a623] to-[#e09210] hover:from-[#ffb833] hover:to-[#f5a623] text-slate-950 font-black text-sm shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 tracking-wide border-b-2 border-amber-600"
                     style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                   >
@@ -247,13 +247,13 @@ export default function HeroCarousel({ onOpenConsultation }: HeroCarouselProps) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 lg:gap-y-0 lg:divide-x lg:divide-black/20 items-center justify-center text-center">
             
-            {/* Stat 1: 15+ YEARS CONSTRUCTION EXPERIENCE */}
+            {/* Stat 1: 7 YEARS CONSTRUCTION EXPERIENCE */}
             <div className="flex flex-col items-center justify-center px-2 sm:px-4 lg:px-4 xl:px-6">
               <div 
                 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-normal text-black tracking-tight leading-none mb-2"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
-                <StatCounter endValue={15} suffix="+" isVisible={statsVisible} duration={2000} />
+                <StatCounter endValue={7} suffix="" isVisible={statsVisible} duration={2000} />
               </div>
               <div 
                 className="text-[10px] sm:text-[10.5px] lg:text-[11px] xl:text-[11.5px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-black/85"
@@ -263,13 +263,13 @@ export default function HeroCarousel({ onOpenConsultation }: HeroCarouselProps) 
               </div>
             </div>
 
-            {/* Stat 2: 250+ PROJECTS DELIVERED IN SALEM & TN */}
+            {/* Stat 2: 50+ PROJECTS DELIVERED IN SALEM & TN */}
             <div className="flex flex-col items-center justify-center px-2 sm:px-4 lg:px-4 xl:px-6">
               <div 
                 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-normal text-black tracking-tight leading-none mb-2"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
-                <StatCounter endValue={250} suffix="+" isVisible={statsVisible} duration={2200} />
+                <StatCounter endValue={50} suffix="+" isVisible={statsVisible} duration={2200} />
               </div>
               <div 
                 className="text-[10px] sm:text-[10.5px] lg:text-[11px] xl:text-[11.5px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-black/85"

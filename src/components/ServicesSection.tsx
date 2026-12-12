@@ -25,7 +25,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Planning to build a new property? Sashti Construction provides building construction solutions based on your project requirements. We consider structural needs, space utilisation, materials and finishing preferences to help create a functional building suited to your objectives.",
     buttonLabel: "Explore Building Construction",
-    href: "/services/building-construction",
+    href: "/building-construction-company-salem/",
     image: "/images/service-construction.jpg",
     highlights: [],
   },
@@ -36,7 +36,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Build a home that suits your lifestyle and future needs. We focus on functional layouts, thoughtful planning and quality-driven construction for comfortable residential spaces.",
     buttonLabel: "Explore Residential Construction",
-    href: "/services/residential-construction",
+    href: "/residential-construction-company-salem/",
     image: "/images/realestate-villa.jpg",
     highlights: [],
   },
@@ -47,7 +47,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Develop practical and professionally designed commercial spaces that support your business operations, customer experience and long-term requirements.",
     buttonLabel: "Explore Commercial Construction",
-    href: "/services/commercial-construction",
+    href: "/commercial-construction-company-salem/",
     image: "/images/hero-commercial.jpg",
     highlights: [],
   },
@@ -58,7 +58,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Enhance your living and working environments with well-planned interiors. We focus on aesthetics, lighting, furniture placement and efficient space utilisation.",
     buttonLabel: "Explore Interior Designing",
-    href: "/services/interior-designing",
+    href: "/interior-design-construction-company-salem/",
     image: "/images/service-interior.jpg",
     highlights: [],
   },
@@ -69,7 +69,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Give your project a strong foundation with carefully considered architectural plans. We focus on layouts, functionality, ventilation and effective use of available space.",
     buttonLabel: "Explore Architectural Planning",
-    href: "/services",
+    href: "/services/",
     image: "/images/service-architectural.jpg",
     highlights: [],
   },
@@ -80,7 +80,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Understand your building's exterior design through detailed 2D elevation drawings. Visualise proportions, structural arrangements and architectural elements before construction.",
     buttonLabel: "Explore 2D Elevation Planning",
-    href: "/services",
+    href: "/services/",
     image: "/images/service-elevation.jpg",
     highlights: [],
   },
@@ -91,7 +91,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Visualise your future building with detailed 3D elevation designs. Explore exterior colours, textures, architectural styles and design possibilities before finalising your project.",
     buttonLabel: "Explore 3D Elevation Planning",
-    href: "/services",
+    href: "/services/",
     image: "/images/hero-clarity-3.jpg",
     highlights: [],
   },
@@ -102,7 +102,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Plan your home or commercial property with Vastu-based layout considerations. We help incorporate traditional Vastu principles into building layouts, including room positioning, entrance orientation and space arrangements, while considering practical requirements and architectural design.",
     buttonLabel: "Explore Vastu Planning",
-    href: "/services",
+    href: "/services/",
     image: "/images/service-villa-luxury.jpg",
     highlights: [],
   },
@@ -132,7 +132,7 @@ export default function ServicesSection({}: ServicesSectionProps) {
 
         <div className="pt-2">
           <Link
-            href={service.href || "/services"}
+            href={service.href || "/services/"}
             onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f5a623] to-[#e09210] hover:from-[#ffb833] hover:to-[#f5a623] text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition-all transform hover:-translate-y-0.5"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}

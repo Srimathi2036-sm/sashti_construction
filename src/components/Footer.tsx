@@ -46,7 +46,7 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
               </button>
             ) : (
               <Link
-                href="/contact"
+                href="/contact-us/"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F9AE2A] hover:bg-[#ffba42] text-slate-950 font-bold text-xs shadow-md transition-all transform hover:-translate-y-0.5"
               >
                 <span>Start Your Project</span>
@@ -70,17 +70,17 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#F9AE2A] transition-colors">
+                <Link href="/about-us/" className="hover:text-[#F9AE2A] transition-colors">
                   About us
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#F9AE2A] transition-colors">
+                <Link href="/services/" className="hover:text-[#F9AE2A] transition-colors">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#F9AE2A] transition-colors">
+                <Link href="/contact-us/" className="hover:text-[#F9AE2A] transition-colors">
                   Contact us
                 </Link>
               </li>
@@ -98,7 +98,7 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-300">
               <li>
                 <Link
-                  href="/services/building-construction"
+                  href="/building-construction-company-salem/"
                   className="hover:text-[#F9AE2A] transition-colors"
                 >
                   Building Construction
@@ -106,7 +106,7 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href="/services/residential-construction"
+                  href="/residential-construction-company-salem/"
                   className="hover:text-[#F9AE2A] transition-colors"
                 >
                   Residential Construction
@@ -114,7 +114,7 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href="/services/commercial-construction"
+                  href="/commercial-construction-company-salem/"
                   className="hover:text-[#F9AE2A] transition-colors"
                 >
                   Commercial Construction
@@ -122,7 +122,7 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href="/services/interior-designing"
+                  href="/interior-design-construction-company-salem/"
                   className="hover:text-[#F9AE2A] transition-colors"
                 >
                   Interior Designing

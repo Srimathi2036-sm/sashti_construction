@@ -137,7 +137,7 @@ export default function ContactSection() {
             {/* Action Buttons: Contact Us & Call Now */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
-                href="/contact"
+                href="/contact-us/"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#F9AE2A] to-[#e09210] hover:from-[#ffbe42] hover:to-[#F9AE2A] text-neutral-950 font-black text-sm shadow-xl shadow-amber-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
