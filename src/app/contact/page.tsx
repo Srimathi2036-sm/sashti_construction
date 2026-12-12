@@ -583,10 +583,10 @@ export default function ContactPage() {
                   Office Hours
                 </h3>
                 <p className="text-xs sm:text-sm font-semibold text-slate-600">
-                  Mon – Sat: 9:00 AM – 7:30 PM
+                  9:00 AM – 7:00 PM
                 </p>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  Sunday: Appointment Site Visits
+                  Open Everyday
                 </p>
                 <p className="text-[11px] font-semibold text-[#0a1931] mt-2">
                   Seelanaickenpatty, Salem - 636201
@@ -621,7 +621,7 @@ export default function ContactPage() {
                   className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-[#031A3E] tracking-tight leading-[1.15]"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  Let's Build Something Extraordinary Together
+                  Let&apos;s Build Something Extraordinary Together
                 </h2>
 
                 <p className="text-sm sm:text-base text-slate-900 font-medium max-w-lg">

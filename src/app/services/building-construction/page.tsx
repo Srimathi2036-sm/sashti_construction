@@ -9,114 +9,90 @@ import {
   Building2,
   Home,
   Briefcase,
-  HardHat,
   ShieldCheck,
-  Check,
-  CheckCircle2,
   Compass,
   Layers,
   Phone,
-  MapPin,
-  HelpCircle,
   ChevronDown,
-  Sparkles,
   ClipboardList,
   DraftingCompass,
   Hammer,
   CheckSquare,
   Ruler,
   MessageSquare,
-  Users,
 } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
-import ServiceDetailRunnableCards from "@/components/ServiceDetailRunnableCards";
+import ServiceDetailRunnableCards, { DetailRunnableCardItem } from "@/components/ServiceDetailRunnableCards";
 
-const buildingCapabilities = [
+const buildingRequirementsCards: DetailRunnableCardItem[] = [
   {
     number: "01",
-    title: "Independent Houses & Villas",
-    tag: "Residential Buildings",
+    title: "Residential Building Construction",
     icon: Home,
     image: "/images/realestate-villa.jpg",
-    description:
-      "Complete building construction for residential plots, independent family homes, duplex residences, and modern luxury villas tailored to family lifestyles and room arrangements.",
-    points: [
-      "Custom floor plans & Vastu layouts",
-      "Cross-ventilation & natural daylight",
-      "Moisture & anti-termite treatment",
+    paragraphs: [
+      "Building your own home is an important milestone. We support residential construction requirements for independent houses, villas and family homes.",
+      "From room arrangements and living spaces to ventilation, natural lighting and practical layouts, we consider the aspects that contribute to a comfortable home. Your requirements, lifestyle and budget expectations help guide the construction discussions.",
     ],
+    points: [],
   },
   {
     number: "02",
-    title: "Commercial Complexes & Offices",
-    tag: "Commercial Buildings",
+    title: "Commercial Building Construction",
     icon: Briefcase,
     image: "/images/hero-commercial.jpg",
-    description:
-      "Durable commercial building construction designed for offices, retail showrooms, shops, and business properties requiring practical accessibility and strong structural load capacity.",
-    points: [
-      "Purpose-driven space utilization",
-      "Heavy-load RCC structural frames",
-      "Customer-friendly layout circulation",
+    paragraphs: [
+      "Planning an office, shop or commercial property? Commercial buildings require layouts that support business activities, functionality and accessibility.",
+      "We discuss the intended use of your property, available space, layout requirements and project specifications to help you plan a building suited to your business needs.",
     ],
+    points: [],
   },
   {
     number: "03",
-    title: "Turnkey Plot-to-Handover Execution",
-    tag: "New Plot Construction",
+    title: "New Building Construction",
     icon: Building2,
     image: "/images/service-villa-luxury.jpg",
-    description:
-      "Whether constructing on an empty new plot or planning a building for future expansion, we manage layout planning, structural execution, MEP plumbing/electrical, and exterior finishing.",
-    points: [
-      "End-to-end civil & finishing coordination",
-      "Material selection transparency",
-      "Milestone-wise stage supervision",
+    paragraphs: [
+      "Starting construction on a new plot requires proper planning before work begins. Understanding the site, dimensions, proposed layout, design requirements and construction scope helps you make informed decisions.",
+      "Our team can discuss your new building requirements and the construction solutions suitable for your property.",
     ],
-  },
-  {
-    number: "04",
-    title: "Structural Engineering & Site Works",
-    tag: "Contracting & Stability",
-    icon: HardHat,
-    image: "/images/service-engineer-salem.jpg",
-    description:
-      "Strict attention to project specifications, foundation footing suited to local Salem soil conditions, steel reinforcement accuracy, concrete curing schedules, and workmanship verification.",
-    points: [
-      "Soil & foundation footing engineering",
-      "Mill-tested TMT steel & 53-grade cement",
-      "Dedicated on-site civil supervision",
-    ],
+    points: [],
   },
 ];
 
-const specificationPillars = [
+const whyChooseReasons = [
   {
-    title: "Project Specifications & Scope Clarity",
+    title: "Construction Planning Based on Your Needs",
     description:
-      "Detailed alignment on built-up area, elevation design, foundation depth, and agreed work scope before excavation begins.",
+      "We understand your project requirements, preferred building design, available space and budget expectations before discussing suitable construction solutions.",
     icon: ClipboardList,
   },
   {
-    title: "Structural Requirements & Safety",
+    title: "Practical Design and Space Utilisation",
     description:
-      "Earthquake-resistant RCC column, beam, and slab reinforcement engineered for multi-storey stability and long-term durability.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Optimal Space Utilization",
-    description:
-      "Smart room dimensions, natural light wells, cross-ventilation corridors, and practical furniture clearances across every floor.",
+      "A well-planned building should make effective use of available space. We consider layout, room arrangements, ventilation, natural lighting and functionality to help you explore practical design possibilities.",
     icon: Ruler,
   },
   {
-    title: "Quality Materials & Finishing Preferences",
+    title: "Material and Construction Requirements",
     description:
-      "Branded 53-grade certified cement, Fe-500D/550D TMT steel bars, cured brickwork, waterproofing, and preferred exterior finishes.",
+      "Construction materials and specifications influence the overall building, finishing and project budget. We discuss project requirements and suitable specifications so you can make informed decisions.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Clear Project Communication",
+    description:
+      "Understanding the construction scope, specifications and project requirements is important. We focus on clear communication to help customers understand the work involved and discuss their expectations.",
+    icon: MessageSquare,
+  },
+  {
+    title: "Construction and Design Support",
+    description:
+      "With services including architectural planning, 2D planning, 3D planning, interior designing and Vastu planning, you can discuss different aspects of your building project with our team.",
     icon: Layers,
   },
 ];
@@ -124,132 +100,78 @@ const specificationPillars = [
 const approachSteps = [
   {
     step: "01",
-    title: "Understanding Your Requirements",
+    title: "Requirement Discussion",
     description:
-      "We begin by understanding your project goals, plot dimensions, budget expectations, design preferences, and intended building use.",
+      "We understand your project, property location, plot dimensions, building type, budget expectations and design preferences.",
     icon: ClipboardList,
   },
   {
     step: "02",
-    title: "Planning Your Project",
+    title: "Planning and Design",
     description:
-      "We discuss suitable floor layouts, structural specifications, Vastu principles, and the complete construction scope required for your plot.",
+      "We discuss suitable layouts, architectural planning, 2D plans, 3D visualisation and Vastu-related requirements based on your preferences.",
     icon: Compass,
   },
   {
     step: "03",
-    title: "Design and Coordination",
+    title: "Project Scope and Specifications",
     description:
-      "Architectural planning, 2D floor drawings, 3D elevation previews, and structural reinforcement details are finalized before site mobilization.",
+      "Construction requirements, materials, specifications, finishing preferences and the scope of work are discussed to help establish a clear project plan.",
     icon: DraftingCompass,
   },
   {
     step: "04",
-    title: "Construction and Execution",
+    title: "Construction Execution",
     description:
-      "Excavation, foundation, RCC framing, masonry, electrical/plumbing rough-ins, and plastering are executed with daily engineering supervision.",
+      "Construction activities are carried out according to the agreed project requirements, with attention to coordination, specifications and workmanship.",
     icon: Hammer,
   },
   {
     step: "05",
-    title: "Review and Finishing",
+    title: "Finishing and Review",
     description:
-      "Flooring, waterproofing, painting, fixtures, and finishing preferences are inspected against agreed specifications prior to handover.",
+      "Finishing requirements are reviewed according to the project scope, helping ensure the completed work aligns with the agreed specifications.",
     icon: CheckSquare,
-  },
-];
-
-const whyChooseReasons = [
-  {
-    title: "Complete Construction & Design Under One Roof",
-    description:
-      "Seamless coordination between architectural plans, 2D/3D elevations, Vastu planning, interiors, and civil construction execution.",
-    icon: Layers,
-  },
-  {
-    title: "Customer-Focused Solutions",
-    description:
-      "Every building plan and material specification is discussed according to your property dimensions, lifestyle, and budget.",
-    icon: Users,
-  },
-  {
-    title: "Functional & Vastu-Ready Layouts",
-    description:
-      "Thoughtful layout utilization ensuring natural airflow, sunlight, accessibility, and Vastu alignment.",
-    icon: Compass,
-  },
-  {
-    title: "Clear Communication",
-    description:
-      "Transparent project discussions, milestone updates, and straightforward answers at every construction stage.",
-    icon: MessageSquare,
-  },
-  {
-    title: "Residential & Commercial Expertise",
-    description:
-      "Proven experience executing independent homes, luxury villas, retail showrooms, offices, and commercial buildings across Salem.",
-    icon: Building2,
-  },
-  {
-    title: "Strict Workmanship & Material Standards",
-    description:
-      "Focus on proper concrete curing cycles, structural alignment, waterproofing, and reliable building materials.",
-    icon: ShieldCheck,
   },
 ];
 
 const buildingFaqs = [
   {
     number: "01",
-    question: "What does Sashti Construction's building construction service include?",
+    question: "What is the cost of building a house in Salem?",
     answer:
-      "Our building construction service covers residential and commercial construction from site marking, soil/foundation engineering, RCC framing, and masonry to plumbing, electrical work, flooring, painting, and final finishing.",
+      "Construction cost depends on the built-up area, structural design, soil conditions, materials, labour, finishing specifications and project scope. Share your property details with us to discuss a project-specific construction estimate.",
   },
   {
     number: "02",
-    question: "Do you handle both residential houses and commercial buildings?",
+    question: "How long does building construction take?",
     answer:
-      "Yes. We construct independent homes, duplex houses, and villas as well as commercial offices, shops, showrooms, and multi-storey business properties across Salem.",
+      "The timeline depends on building size, design complexity, approvals, materials, weather conditions and construction scope. Once we understand your project, we can discuss the expected timeline.",
   },
   {
     number: "03",
-    question: "Can I get architectural planning, 2D/3D elevation, and construction together?",
+    question: "How do I find a Building Construction Company in Salem?",
     answer:
-      "Yes. Because we offer architectural planning, 2D floor plans, 3D elevation previews, Vastu planning, and interior designing under one roof, your design and construction stay fully aligned.",
+      "Look for a company that understands your requirements, explains the construction scope, discusses material specifications, provides clarity about project costs and communicates properly. Reviewing completed projects and genuine customer feedback can also help you make a decision.",
   },
   {
     number: "04",
-    question: "How are materials and construction quality managed?",
+    question: "Do you provide construction services for independent houses and villas?",
     answer:
-      "We focus on IS-grade construction materials, proper concrete mixing ratios, steel reinforcement checks, and continuous water curing schedules supervised by our civil team.",
+      "Yes. You can contact Sashti Construction to discuss independent houses, villas, residential buildings and other construction requirements based on your property and project scope.",
   },
   {
     number: "05",
-    question: "Can Vastu planning be included before starting building construction?",
+    question: "Can I get architectural planning before starting construction?",
     answer:
-      "Absolutely. During the planning stage, we discuss entrance orientation, kitchen placement, bedrooms, and room arrangements according to your plot dimensions and Vastu preferences.",
+      "Yes. We also provide architectural planning, 2D planning, 3D planning and Vastu planning services to help you review your proposed layout and design requirements before construction.",
   },
   {
     number: "06",
-    question: "How do I request a building construction quotation in Salem?",
+    question: "How can I find Building Construction Near Me?",
     answer:
-      "Click 'Enquire About Building Construction' or call +91 80980 30257 with your plot size, location in Salem, and building requirements. Our team will schedule a site discussion and share clear next steps.",
+      "If you are searching for Building Construction Near Me in Salem, contact Sashti Construction with your project location, plot details and construction requirements. Our team can discuss the services available for your project.",
   },
-];
-
-const salemLocations = [
-  "Hasthampatti",
-  "Fairlands",
-  "Alagapuram",
-  "Suramangalam",
-  "Meyyanur",
-  "Omalur Road",
-  "Ammapet",
-  "Shevapet",
-  "Kandhampatti",
-  "Gorimedu",
-  "Attur Bypass",
-  "Seelanaickenpatti",
 ];
 
 export default function BuildingConstructionPage() {
@@ -258,43 +180,29 @@ export default function BuildingConstructionPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white selection:bg-[#F9AE2A] selection:text-slate-950 font-sans">
-      
-      {/* 1. Navbar (Same as Homepage & Services Main Page) */}
       <Navbar onOpenConsultation={() => setConsultationOpen(true)} />
 
       <main className="flex-1">
-        
-        {/* ========================================================
-            2. HERO CAROUSEL SECTION (Matching Homepage Hero UI)
-           ======================================================== */}
+        {/* Hero */}
         <PageHero
-          eyebrow="BUILDING CONSTRUCTION IN SALEM • COMPLETE CIVIL SOLUTIONS"
-          titlePrefix="End-to-End"
-          titleHighlight="Building Construction"
-          description="Planning to build a new property? Our building construction services cover residential and commercial buildings — considering structural requirements, space utilization, quality materials, and finishing preferences."
+          eyebrow="Build Your Dream Home with the Right Construction Partner"
+          titlePrefix="Building Construction"
+          titleHighlight="Company in Salem"
+          description="Planning to build your dream home, villa or commercial property? Sashti Construction is a Building Construction Company in Salem helping customers plan their construction projects based on their requirements, budget, property dimensions and design preferences. From understanding your building needs to planning the construction work, we focus on creating functional spaces with careful attention to project requirements."
           backgroundImage="/images/service-construction.jpg"
-          imageAlt="Building Construction Services in Salem - Sashti Construction"
+          imageAlt="Building Construction Company in Salem - Sashti Construction"
           slides={[
-            { image: "/images/service-construction.jpg", title: "Structural Concrete Framing & Civil Building Construction in Salem" },
-            { image: "/images/hero-new-1.jpg", title: "Turnkey Modern Residential Building Construction in Salem" },
-            { image: "/images/service-commercial-modern.jpg", title: "Commercial Office & Multi-Storey Building Construction" },
-            { image: "/images/hero-new-2.jpg", title: "Architectural Engineering & Complete Plot Development" },
+            { image: "/images/service-construction.jpg", title: "Building Construction Company in Salem" },
+            { image: "/images/hero-new-1.jpg", title: "Residential Building Construction in Salem" },
+            { image: "/images/service-commercial-modern.jpg", title: "Commercial Building Construction in Salem" },
+            { image: "/images/hero-new-2.jpg", title: "New Building Construction in Salem" },
           ]}
-          primaryCtaLabel="Explore Construction Scope"
-          primaryTargetId="construction-scope"
-          secondaryCtaLabel="Get a Free Consultation"
-          onSecondaryClick={() => setConsultationOpen(true)}
         />
 
-
-        {/* ========================================================
-            3. OVERVIEW SECTION: PLANNING TO BUILD A NEW PROPERTY?
-           ======================================================== */}
+        {/* Overview & Consultation CTA */}
         <section id="construction-scope" className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              
-              {/* Left Column: Detailed Scope Copy */}
               <motion.div
                 className="lg:col-span-6 space-y-6"
                 initial={{ opacity: 0, x: -60 }}
@@ -302,59 +210,37 @@ export default function BuildingConstructionPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <Building2 className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>Overview • Building Construction</span>
-                </div>
-
                 <h2
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  Practical Building Execution From Empty Plot to Handover
+                  Build Your Dream Home with the Right Construction Partner
                 </h2>
 
                 <div className="space-y-4 text-base text-slate-700 leading-relaxed">
                   <p className="border-l-3 border-[#F9AE2A] pl-4 py-1 text-slate-800">
-                    Planning to build a new property? Our building construction services cover construction requirements for residential and commercial buildings. We consider project specifications, structural requirements, space utilization, materials and finishing preferences to help develop buildings suited to your requirements.
+                    Building a property is a major investment. You need clarity about construction costs, floor plans, materials, space utilisation and the overall process before starting work. Our team helps you understand your requirements and explore suitable construction solutions, making it easier to plan your project with confidence.
                   </p>
                   <p className="text-slate-600">
-                    Whether you are constructing a new plot or planning a building for future use, we can discuss your project requirements and suitable construction solutions. Every construction project begins with understanding your goals, available space, budget, design preferences, and intended purpose.
+                    Whether you have purchased a new plot or are planning to develop your existing property, we are here to discuss your ideas and help you take the next step.
                   </p>
-                  <p className="text-slate-600">
-                    We focus on practical planning, functionality, structural safety, and clear communication to make your construction journey in Salem organized from day one.
+                  <p className="text-base font-bold text-[#0a1931] pt-1">
+                    Planning to build in Salem? Let&apos;s discuss your project.
                   </p>
                 </div>
 
-                {/* Key Highlights */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  {[
-                    "Residential & Commercial Buildings",
-                    "IS-Standard Steel & 53-Grade Cement",
-                    "Optimal Plot & Space Utilization",
-                    "Organized Project Supervision",
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-2.5 p-3 bg-slate-50 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-800">
-                      <div className="w-5 h-5 bg-amber-500/20 text-[#e09210] flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3 stroke-[3]" />
-                      </div>
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-3 flex justify-center">
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#0a1931] hover:bg-[#F9AE2A] text-white hover:text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md"
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setConsultationOpen(true)}
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#F9AE2A] hover:bg-[#e09210] text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer"
                   >
-                    <span>All Services</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                    <span>GET A CONSTRUCTION QUOTATION</span>
+                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                  </button>
                 </div>
               </motion.div>
 
-              {/* Right Column: Architectural Execution Photo */}
               <motion.div
                 className="lg:col-span-6"
                 initial={{ opacity: 0, x: 60 }}
@@ -365,166 +251,126 @@ export default function BuildingConstructionPage() {
                 <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
                   <Image
                     src="/images/hero-residential.jpg"
-                    alt="Residential and Commercial Building Construction in Salem"
+                    alt="Building Construction Services in Salem"
                     fill
                     quality={95}
                     unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 p-4 bg-[#031A3E]/95 border border-white/15 backdrop-blur-md text-white">
-                    <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block mb-1">
-                      Registered Civil Contractors • Salem
-                    </span>
-                    <h4 className="text-sm sm:text-base font-bold text-white">
-                      Structural Strength, Quality Curing & Custom Architectural Finishes
-                    </h4>
-                  </div>
                 </div>
               </motion.div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            4. CORE BUILDING CONSTRUCTION CATEGORIES (4 Visual Image Cards)
-           ======================================================== */}
+        {/* Building Construction Services in Salem for Your Requirements */}
         <section className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7 }}
-              className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
+              className="text-center max-w-4xl mx-auto mb-12 sm:mb-16 space-y-4"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider mb-4">
-                <Layers className="w-4 h-4 text-[#f5a623]" />
-                <span>What We Build</span>
-              </div>
               <h2
-                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight mb-3"
+                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
-                Comprehensive Building Types & Site Execution
+                Building Construction Services in Salem for Your Requirements
               </h2>
-              <p className="text-sm sm:text-base text-slate-600">
-                From independent homes and luxury villas to offices, retail hubs, and complete contractor execution tailored to your plot specifications.
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Every building project is different. A family planning an independent house may have different requirements from someone constructing a commercial property or investment building. Our building construction services in Salem are planned around the intended use of the property, available space, design preferences and project scope.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                We help customers explore construction solutions for new buildings while considering practical layouts, structural requirements, material selection and finishing preferences. Our focus is to understand what you need and discuss suitable options for your project.
               </p>
             </motion.div>
           </div>
 
           <ServiceDetailRunnableCards
-            items={buildingCapabilities}
-            defaultCtaLabel="Discuss This Building Type"
+            items={buildingRequirementsCards}
             showCtaButton={false}
             onEnquire={() => setConsultationOpen(true)}
           />
         </section>
 
+        {/* Why Choose Sashti Construction? */}
+        <section className="py-16 sm:py-24 bg-[#031A3E] text-white relative overflow-hidden">
+          <div className="absolute top-1/4 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        {/* ========================================================
-            5. PROJECT SPECIFICATIONS, MATERIALS & QUALITY STANDARDS
-           ======================================================== */}
-        <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              
-              {/* Left Image */}
+            <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+              <h2
+                className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4"
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+              >
+                Why Choose Sashti Construction?
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Choosing the right Building Construction Company in Salem involves more than comparing construction prices. You need a team that understands your requirements, communicates clearly and considers the details involved in your project.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {whyChooseReasons.map((reason, rIdx) => {
+                  const Icon = reason.icon;
+                  return (
+                    <motion.div
+                      key={rIdx}
+                      initial={{ opacity: 0, y: 25 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.5, delay: rIdx * 0.07 }}
+                      className={`p-5 bg-white/5 border border-white/10 hover:border-[#F9AE2A]/60 hover:bg-white/10 transition-all ${
+                        rIdx === whyChooseReasons.length - 1 ? "sm:col-span-2" : ""
+                      }`}
+                    >
+                      <div className="w-9 h-9 bg-amber-500/20 text-[#F9AE2A] flex items-center justify-center mb-3">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3
+                        className="text-sm sm:text-base font-bold text-white mb-1.5"
+                        style={{ fontFamily: "'Outfit', sans-serif" }}
+                      >
+                        {reason.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        {reason.description}
+                      </p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
               <motion.div
                 className="lg:col-span-5"
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.85 }}
+                transition={{ duration: 0.8 }}
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
+                <div className="relative aspect-[4/5] overflow-hidden border-2 border-white/15 shadow-2xl bg-slate-900 group">
                   <Image
-                    src="/images/hero-new-3.jpg"
-                    alt="High Quality Construction Materials and Architectural Standards"
+                    src="/images/service-interior-modular.jpg"
+                    alt="Sashti Construction Building Construction Services"
                     fill
                     quality={95}
                     unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 p-4 bg-[#031A3E]/95 border border-white/15 text-white">
-                    <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block mb-1">
-                      Structural Integrity
-                    </span>
-                    <p className="text-sm font-bold">
-                      Built for Lasting Durability, Safety & Aesthetic Value
-                    </p>
-                  </div>
                 </div>
               </motion.div>
-
-              {/* Right Column: 4 Key Specification Pillars */}
-              <motion.div
-                className="lg:col-span-7 space-y-6"
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.85 }}
-              >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>Engineering & Workmanship</span>
-                </div>
-
-                <h2
-                  className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
-                  style={{ fontFamily: "'Outfit', sans-serif" }}
-                >
-                  Focused on Specifications, Structural Strength & Materials
-                </h2>
-
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Construction requires coordination, planning, and strict attention to project specifications. Every decision from foundation footing and steel framing to finishing preferences is carefully discussed so your property stands strong for decades.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  {specificationPillars.map((pillar, idx) => {
-                    const Icon = pillar.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="p-5 bg-slate-50 border border-slate-200/90 hover:border-amber-400 transition-all shadow-xs"
-                      >
-                        <div className="w-9 h-9 bg-amber-500/15 text-[#e09210] flex items-center justify-center mb-3">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <h3
-                          className="text-sm sm:text-base font-bold text-[#0a1931] mb-1.5"
-                          style={{ fontFamily: "'Outfit', sans-serif" }}
-                        >
-                          {pillar.title}
-                        </h3>
-                        <p className="text-xs text-slate-600 leading-relaxed">
-                          {pillar.description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            6. OUR 5-STEP BUILDING CONSTRUCTION APPROACH (With Images)
-           ======================================================== */}
+        {/* Our Building Construction Process */}
         <section className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              
-              {/* Left Column: Workflow Heading & Dual Image */}
               <motion.div
                 className="lg:col-span-5 space-y-6"
                 initial={{ opacity: 0, x: -50 }}
@@ -532,27 +378,22 @@ export default function BuildingConstructionPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85 }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <Compass className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>Step-by-Step Execution</span>
-                </div>
-
                 <h2
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  Our Approach to Building Construction
+                  Our Building Construction Process
                 </h2>
 
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  We believe every construction project deserves clear planning and step-by-step communication so you stay informed at each phase of construction.
+                  We follow a requirement-focused approach to help customers understand the important stages of their building project.
                 </p>
 
                 <div className="grid grid-cols-2 gap-4 pt-1">
                   <div className="relative aspect-[4/3] overflow-hidden shadow-lg border border-slate-200 bg-slate-900 group">
                     <Image
                       src="/images/service-architectural.jpg"
-                      alt="Architectural Blueprint Planning"
+                      alt="Architectural Planning"
                       fill
                       quality={95}
                       unoptimized
@@ -562,7 +403,7 @@ export default function BuildingConstructionPage() {
                   <div className="relative aspect-[4/3] overflow-hidden shadow-lg border border-slate-200 bg-slate-900 group">
                     <Image
                       src="/images/service-elevation.jpg"
-                      alt="2D and 3D Exterior Elevation Design"
+                      alt="2D and 3D Planning"
                       fill
                       quality={95}
                       unoptimized
@@ -572,7 +413,6 @@ export default function BuildingConstructionPage() {
                 </div>
               </motion.div>
 
-              {/* Right Column: 5 Animated Steps */}
               <div className="lg:col-span-7 space-y-4">
                 {approachSteps.map((item, sIdx) => {
                   const Icon = item.icon;
@@ -585,20 +425,15 @@ export default function BuildingConstructionPage() {
                       transition={{ duration: 0.55, delay: sIdx * 0.08 }}
                       className="p-5 sm:p-6 bg-white border border-slate-200/90 hover:border-amber-400 shadow-xs hover:shadow-lg transition-all flex items-start gap-4 group"
                     >
-                      <div className="flex flex-col items-center shrink-0">
-                        <div className="w-11 h-11 bg-[#031A3E] group-hover:bg-[#F9AE2A] text-[#F9AE2A] group-hover:text-slate-950 flex items-center justify-center transition-colors">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <span className="text-[10px] font-black text-slate-400 mt-1.5 tracking-widest">
-                          STEP {item.step}
-                        </span>
+                      <div className="w-11 h-11 bg-[#031A3E] group-hover:bg-[#F9AE2A] text-[#F9AE2A] group-hover:text-slate-950 flex items-center justify-center shrink-0 transition-colors">
+                        <Icon className="w-5 h-5" />
                       </div>
                       <div>
                         <h3
                           className="text-base sm:text-lg font-bold text-[#0a1931] group-hover:text-[#e09210] transition-colors mb-1"
                           style={{ fontFamily: "'Outfit', sans-serif" }}
                         >
-                          {item.title}
+                          {sIdx + 1}. {item.title}
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                           {item.description}
@@ -608,131 +443,78 @@ export default function BuildingConstructionPage() {
                   );
                 })}
               </div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            7. WHY CHOOSE SASHTI CONSTRUCTION FOR BUILDING CONSTRUCTION?
-           ======================================================== */}
-        <section className="py-16 sm:py-24 bg-[#031A3E] text-white relative overflow-hidden">
-          <div className="absolute top-1/4 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
+        {/* Looking for Building Contractors in Salem? */}
+        <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold text-xs uppercase tracking-wider mb-3">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#F9AE2A]" />
-                <span>Why Choose Sashti Construction?</span>
-              </div>
-              <h2
-                className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                Reliable Building Construction Partner in Salem
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Whether building on a new residential plot or developing a commercial facility, we ensure clarity, workmanship, and practical solutions at every stage.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              
-              {/* 6 Feature Cards */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {whyChooseReasons.map((reason, rIdx) => {
-                  const Icon = reason.icon;
-                  return (
-                    <motion.div
-                      key={rIdx}
-                      initial={{ opacity: 0, y: 25 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.5, delay: rIdx * 0.07 }}
-                      className="p-5 bg-white/5 border border-white/10 hover:border-[#F9AE2A]/60 hover:bg-white/10 transition-all"
-                    >
-                      <div className="w-9 h-9 bg-amber-500/20 text-[#F9AE2A] flex items-center justify-center mb-3">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <h3
-                        className="text-sm sm:text-base font-bold text-white mb-1.5"
-                        style={{ fontFamily: "'Outfit', sans-serif" }}
-                      >
-                        {reason.title}
-                      </h3>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        {reason.description}
-                      </p>
-                    </motion.div>
-                  );
-                })}
-              </div>
-
-              {/* Supporting Architectural Image */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <motion.div
                 className="lg:col-span-5"
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8 }}
+                transition={{ duration: 0.85 }}
               >
-                <div className="relative aspect-[4/5] overflow-hidden border-2 border-white/15 shadow-2xl bg-slate-900 group">
+                <div className="relative aspect-[4/3] w-full overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
                   <Image
-                    src="/images/service-interior-modular.jpg"
-                    alt="Interior and Exterior Building Execution by Sashti Construction"
+                    src="/images/hero-new-3.jpg"
+                    alt="Building Contractors in Salem - Sashti Construction"
                     fill
                     quality={95}
                     unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 p-5 bg-[#031A3E]/95 border border-[#F9AE2A]/35 backdrop-blur-md">
-                    <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#F9AE2A] shrink-0 mt-0.5" />
-                      <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium">
-                        Complete coordination from soil footing and RCC framing to finished interiors and elevation aesthetics.
-                      </p>
-                    </div>
-                  </div>
                 </div>
               </motion.div>
 
+              <motion.div
+                className="lg:col-span-7 space-y-5"
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.85 }}
+              >
+                <h2
+                  className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
+                >
+                  Looking for Building Contractors in Salem?
+                </h2>
+
+                <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <p>
+                    If you are searching for Building Contractors in Salem, it is important to understand the construction scope, work specifications, materials, coordination and expected project requirements before choosing a contractor.
+                  </p>
+                  <p>
+                    At Sashti Construction, we encourage customers to discuss their project details, expectations and budget before proceeding. Whether you are planning a residential house or commercial building, our team can help you explore the construction requirements and suitable next steps.
+                  </p>
+                  <p>
+                    If you are comparing a Turnkey Construction Company in Salem, you can also discuss your project scope and the services you require from planning through construction and finishing. The scope of turnkey services can be confirmed based on your specific project requirements.
+                  </p>
+                </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            8. SALEM SERVICE COVERAGE & BUILDING CONSTRUCTION FAQs
-           ======================================================== */}
-        <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
+        {/* Frequently Asked Questions */}
+        <section className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            {/* Header */}
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider mb-4">
-                <HelpCircle className="w-3.5 h-3.5 text-[#f5a623]" />
-                <span>Building Construction FAQs & Salem Zones</span>
-              </div>
               <h2
-                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight mb-3"
+                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 Frequently Asked Questions
               </h2>
-              <p className="text-sm sm:text-base text-slate-600">
-                Answers to common questions about residential and commercial building construction in Salem.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              
-              {/* Left Sticky Column: Photo + Salem Zones */}
               <motion.div
-                className="lg:col-span-5 lg:sticky lg:top-28 space-y-6"
+                className="lg:col-span-5 lg:sticky lg:top-28"
                 initial={{ opacity: 0, x: -40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -741,41 +523,15 @@ export default function BuildingConstructionPage() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xl border border-slate-200 bg-slate-900 group">
                   <Image
                     src="/images/service-construction.jpg"
-                    alt="Sashti Construction Civil Site Execution in Salem"
+                    alt="Sashti Construction Salem"
                     fill
                     quality={95}
                     unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block">
-                      Salem City & Suburbs
-                    </span>
-                    <p className="text-sm font-bold">On-Site Plot Inspection Available</p>
-                  </div>
-                </div>
-
-                {/* Salem Zones Card */}
-                <div className="p-5 bg-slate-50 border border-slate-200">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#0a1931] mb-3 flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#e09210]" />
-                    <span>Construction Locations Served in Salem</span>
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {salemLocations.map((loc) => (
-                      <span
-                        key={loc}
-                        className="px-2.5 py-1 bg-white border border-slate-200 text-[11px] font-semibold text-slate-700"
-                      >
-                        {loc}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </motion.div>
 
-              {/* Right Column: Interactive Accordion */}
               <div className="lg:col-span-7 space-y-3.5">
                 {buildingFaqs.map((faq, idx) => {
                   const isOpen = openFaqIndex === idx;
@@ -789,7 +545,7 @@ export default function BuildingConstructionPage() {
                       className={`border transition-all duration-300 shadow-xs ${
                         isOpen
                           ? "border-amber-400 bg-white ring-1 ring-amber-400/40 shadow-md"
-                          : "border-slate-200 bg-slate-50/50 hover:border-amber-300"
+                          : "border-slate-200 bg-white/80 hover:border-amber-300"
                       }`}
                     >
                       <button
@@ -805,7 +561,7 @@ export default function BuildingConstructionPage() {
                             }`}
                             style={{ fontFamily: "'Outfit', sans-serif" }}
                           >
-                            {faq.number}
+                            {idx + 1}
                           </span>
                           <span
                             className="text-sm sm:text-base font-bold text-[#0a1931]"
@@ -830,39 +586,38 @@ export default function BuildingConstructionPage() {
                   );
                 })}
               </div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            9. FINAL CTA SECTION
-           ======================================================== */}
+        {/* Final CTA Section */}
         <section className="py-16 sm:py-24 bg-[#F9AE2A] text-[#031A3E] relative overflow-hidden">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#031A3E]/10 border border-[#031A3E]/25 text-[#031A3E] font-bold text-xs uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#031A3E]" />
-              <span>Start Building With Confidence</span>
-            </div>
-
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-5">
             <h2
               className="text-3xl sm:text-5xl font-black text-[#031A3E] tracking-tight leading-tight"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              Let&apos;s Discuss Your Building Construction Project
+              Start Your Construction Project with Sashti Construction
             </h2>
 
-            <p className="text-base sm:text-lg text-slate-950 font-medium max-w-2xl mx-auto leading-relaxed">
-              Whether you are constructing a new plot or planning a residential or commercial building in Salem, Sashti Construction is ready to discuss your specifications and project timeline.
-            </p>
+            <div className="space-y-3 text-sm sm:text-base text-slate-950 font-medium max-w-3xl mx-auto leading-relaxed">
+              <p>
+                Looking for the Best Construction Company in Salem to build your dream home or commercial property? Your project deserves proper planning, clear communication and construction solutions based on your requirements.
+              </p>
+              <p>
+                Sashti Construction is ready to discuss your building plans, design preferences, budget expectations and project requirements. Whether you are starting with a new plot or planning your next building project, get in touch with our team to explore suitable solutions.
+              </p>
+              <p className="font-bold text-[#031A3E]">
+                Choose Sashti Construction as your Building Construction Company in Salem and take the first step towards planning your dream property.
+              </p>
+            </div>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/contact"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-4 bg-[#031A3E] hover:bg-slate-900 text-white font-black text-xs sm:text-[13px] uppercase tracking-wider shadow-xl transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
-                <span>ENQUIRE ABOUT BUILDING CONSTRUCTION</span>
+                <span>REQUEST YOUR CONSTRUCTION QUOTATION</span>
                 <ArrowRight className="w-4 h-4 text-[#F9AE2A] shrink-0" />
               </Link>
 
@@ -871,24 +626,20 @@ export default function BuildingConstructionPage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-4 bg-white/85 hover:bg-white text-[#031A3E] font-bold text-xs sm:text-[13px] uppercase tracking-wider border border-[#031A3E]/25 transition-colors whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 text-[#031A3E] shrink-0" />
-                <span>CALL +91 80980 30257</span>
+                <span>CALL SASHTI CONSTRUCTION TODAY</span>
               </a>
             </div>
           </div>
         </section>
-
       </main>
 
-      {/* 10. Shared Footer */}
       <Footer onOpenConsultation={() => setConsultationOpen(true)} />
 
-      {/* 11. Consultation Modal */}
       <ConsultationModal
         isOpen={consultationOpen}
         onClose={() => setConsultationOpen(false)}
         defaultService="Building Construction"
       />
-
     </div>
   );
 }

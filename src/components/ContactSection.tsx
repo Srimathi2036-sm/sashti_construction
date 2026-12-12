@@ -2,15 +2,13 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { 
-  Phone, 
   Send, 
   CheckCircle, 
   Sparkles,
   PhoneCall,
-  MessageCircle,
-  ShieldCheck,
-  Check
+  MessageCircle
 } from "lucide-react";
 
 export default function ContactSection() {
@@ -136,8 +134,17 @@ export default function ContactSection() {
               Get immediate clarity on plot planning, estimated construction costs per sq. ft., or elevation designs.
             </p>
 
-            {/* Action Button: Call Now */}
+            {/* Action Buttons: Contact Us & Call Now */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#F9AE2A] to-[#e09210] hover:from-[#ffbe42] hover:to-[#F9AE2A] text-neutral-950 font-black text-sm shadow-xl shadow-amber-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              >
+                <span>Contact Us</span>
+                <Send className="w-4 h-4 text-neutral-950" />
+              </Link>
+
               <a
                 href="tel:+918098030257"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-black/50 hover:bg-black/75 text-white font-bold text-sm border border-white/20 hover:border-[#F9AE2A]/50 backdrop-blur-md transition-all transform hover:-translate-y-0.5 active:translate-y-0"

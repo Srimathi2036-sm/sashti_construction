@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, Compass, HardHat, Sparkles, ArrowRight, Building2, Home } from "lucide-react";
+import { Check, Sparkles, ArrowRight, Home } from "lucide-react";
 
 interface AboutSectionProps {
   onOpenAboutModal?: () => void;
@@ -139,47 +139,14 @@ export default function AboutSection({}: AboutSectionProps) {
               we bring essential services together to help turn your vision into reality.
             </p>
 
-            {/* 4 Key Pillars Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition-colors">
-                <div className="w-5 h-5 rounded-full bg-amber-500/20 text-[#e09210] flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#0a1931]">Thoughtful Planning</h4>
-                  <p className="text-xs text-slate-500">Optimal airflow, lighting and ergonomics.</p>
-                </div>
+            {/* Replaced 4-Pillar Grid with Exact Overview Card */}
+            <div className="mb-8 flex items-start gap-3 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition-colors">
+              <div className="w-5 h-5 rounded-full bg-amber-500/20 text-[#e09210] flex items-center justify-center shrink-0 mt-0.5">
+                <Check className="w-3.5 h-3.5 stroke-[3]" />
               </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition-colors">
-                <div className="w-5 h-5 rounded-full bg-amber-500/20 text-[#e09210] flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#0a1931]">Quality Construction</h4>
-                  <p className="text-xs text-slate-500">High-grade materials and structural curing checks.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition-colors">
-                <div className="w-5 h-5 rounded-full bg-amber-500/20 text-[#e09210] flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#0a1931]">Functional Design</h4>
-                  <p className="text-xs text-slate-500">Aesthetic elevation built for your everyday life.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition-colors">
-                <div className="w-5 h-5 rounded-full bg-amber-500/20 text-[#e09210] flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#0a1931]">Salem Local Expertise</h4>
-                  <p className="text-xs text-slate-500">Familiarity with Salem approvals, soil and climate.</p>
-                </div>
-              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Transform your ideas into beautifully designed and well-constructed spaces with Sashti Construction. We specialise in residential building construction, commercial building construction, interior designing, architectural planning, 2D elevation planning and 3D elevation planning. From initial concepts to construction execution, we focus on creating functional, durable and visually appealing spaces that match your requirements.
+              </p>
             </div>
 
             {/* Action Button: Centered Read More */}
@@ -188,7 +155,7 @@ export default function AboutSection({}: AboutSectionProps) {
                 href="/about"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0a1931] hover:bg-[#122b54] text-white font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5"
               >
-                <span>Read More</span>
+                <span>Know More About Us</span>
                 <ArrowRight className="w-4 h-4 text-[#f5a623]" />
               </Link>
             </div>

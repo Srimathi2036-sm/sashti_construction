@@ -8,14 +8,10 @@ import {
   ArrowRight,
   Home,
   Building2,
-  HardHat,
   ShieldCheck,
   Check,
   Compass,
-  Layers,
   Phone,
-  MapPin,
-  HelpCircle,
   ChevronDown,
   Sparkles,
   ClipboardList,
@@ -25,63 +21,47 @@ import {
   Ruler,
   MessageSquare,
   Users,
-  Sun,
 } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
-import ServiceDetailRunnableCards from "@/components/ServiceDetailRunnableCards";
+import ServiceDetailRunnableCards, { DetailRunnableCardItem } from "@/components/ServiceDetailRunnableCards";
 
-const residentialServicesCards = [
+const residentialServicesCards: DetailRunnableCardItem[] = [
   {
     number: "01",
     title: "Individual House Construction in Salem",
-    tag: "Independent Family Homes",
     icon: Home,
     image: "/images/hero-residential.jpg",
     paragraphs: [
       "Planning to construct an individual house for your family? We help you discuss the construction requirements for independent houses based on your plot dimensions, lifestyle, preferred layout and budget.",
       "From ground-floor houses to multi-storey residential buildings, your requirements can be discussed to explore suitable planning and construction solutions. Our focus is on creating functional living spaces that consider your family's comfort and everyday needs.",
     ],
-    points: [
-      "Tailored to your plot dimensions & budget",
-      "Ground-floor & multi-storey options",
-      "Comfortable family living arrangements",
-    ],
+    points: [],
   },
   {
     number: "02",
     title: "Villa Construction in Salem",
-    tag: "Personalized Luxury Villas",
     icon: Sparkles,
     image: "/images/service-villa-luxury.jpg",
     paragraphs: [
       "A villa offers the opportunity to create a home with personalised layouts, spacious rooms and distinctive design preferences. Our villa construction services help you discuss your requirements for modern residential spaces, including living areas, bedrooms, balconies, parking, outdoor spaces and other features.",
       "Whether you prefer a contemporary design or a traditional style, we consider your vision, property dimensions and functional requirements while discussing your villa project.",
     ],
-    points: [
-      "Spacious bedrooms, balconies & parking",
-      "Contemporary or traditional architectural styling",
-      "Custom outdoor living & landscaped zones",
-    ],
+    points: [],
   },
   {
     number: "03",
     title: "New Home Construction",
-    tag: "Newly Purchased & Existing Plots",
     icon: Building2,
     image: "/images/realestate-villa.jpg",
     paragraphs: [
       "Building a new home involves several important decisions, including floor planning, construction specifications, materials, finishing and budget. We help you understand these requirements and discuss suitable approaches for your proposed home.",
       "If you have recently purchased land or are planning to build on your existing plot, our team can discuss your project and help you identify the next steps.",
     ],
-    points: [
-      "Clear floor planning & material guidance",
-      "Organized budget & specification clarity",
-      "Site evaluation for new or existing plots",
-    ],
+    points: [],
   },
 ];
 
@@ -218,64 +198,35 @@ const residentialFaqs = [
   },
 ];
 
-const salemLocations = [
-  "Hasthampatti",
-  "Fairlands",
-  "Alagapuram",
-  "Suramangalam",
-  "Meyyanur",
-  "Omalur Road",
-  "Ammapet",
-  "Shevapet",
-  "Kandhampatti",
-  "Gorimedu",
-  "Attur Bypass",
-  "Seelanaickenpatti",
-];
-
 export default function ResidentialConstructionPage() {
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
     <div className="min-h-screen flex flex-col bg-white selection:bg-[#F9AE2A] selection:text-slate-950 font-sans">
-      
-      {/* 1. Global Navbar (Same as Homepage & Services Pages) */}
       <Navbar onOpenConsultation={() => setConsultationOpen(true)} />
 
       <main className="flex-1">
-        
-        {/* ========================================================
-            2. HERO CAROUSEL SECTION (Matching Homepage Hero UI)
-           ======================================================== */}
+        {/* Hero */}
         <PageHero
-          eyebrow="RESIDENTIAL CONSTRUCTION COMPANY IN SALEM"
-          titlePrefix="Build a Home That"
-          titleHighlight="Reflects Your Lifestyle"
-          description="Planning to build your dream home in Salem? Helping families plan and construct independent houses, modern villas, and custom homes tailored to budget and lifestyle."
+          eyebrow="Build a Home That Reflects Your Lifestyle"
+          titlePrefix="Residential Construction"
+          titleHighlight="Company in Salem"
+          description="Planning to build your dream home in Salem? Sashti Construction is a Residential Construction Company in Salem helping families plan and build homes according to their lifestyle, requirements, budget and design preferences. Whether you are planning an independent house, a modern villa or a family home on your own plot, we help you explore suitable construction solutions for your needs."
           backgroundImage="/images/realestate-villa.jpg"
           imageAlt="Residential Construction Company in Salem - Sashti Construction"
           slides={[
-            { image: "/images/realestate-villa.jpg", title: "Luxury Contemporary Independent Villa Construction in Salem" },
-            { image: "/images/hero-residential.jpg", title: "Custom Family Home Construction Designed Around Your Lifestyle" },
-            { image: "/images/service-villa-luxury.jpg", title: "Modern Duplex Residences & Architectural Elevation Design" },
-            { image: "/images/hero-clarity-1.jpg", title: "Spacious Landscaped Residences in Salem" },
+            { image: "/images/realestate-villa.jpg", title: "Residential Construction Company in Salem" },
+            { image: "/images/hero-residential.jpg", title: "Individual House Construction in Salem" },
+            { image: "/images/service-villa-luxury.jpg", title: "Villa Construction in Salem" },
+            { image: "/images/hero-clarity-1.jpg", title: "New Home Construction" },
           ]}
-          primaryCtaLabel="Explore House Construction"
-          primaryTargetId="residential-needs"
-          secondaryCtaLabel="Get a Home Construction Quotation"
-          onSecondaryClick={() => setConsultationOpen(true)}
         />
 
-
-        {/* ========================================================
-            3. HOME BUILDING JOURNEY OVERVIEW + NEEDS
-           ======================================================== */}
+        {/* Overview & Quotation CTA */}
         <section id="residential-needs" className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              
-              {/* Left Column: Detailed Home-Building Overview */}
               <motion.div
                 className="lg:col-span-6 space-y-6"
                 initial={{ opacity: 0, x: -60 }}
@@ -283,16 +234,11 @@ export default function ResidentialConstructionPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <Home className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>House Construction in Salem Based on Your Needs</span>
-                </div>
-
                 <h2
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  A Comfortable Home Planned Around Everyday Living
+                  Build a Home That Reflects Your Lifestyle
                 </h2>
 
                 <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
@@ -300,31 +246,25 @@ export default function ResidentialConstructionPage() {
                     Building a home is one of the most important investments in your life. You want the right layout, comfortable living spaces, proper ventilation, natural lighting, quality materials and a construction plan that aligns with your expectations. Our approach begins by understanding your vision and discussing the practical requirements of your home before moving forward.
                   </p>
                   <p className="text-slate-600">
-                    From initial planning and design discussions to construction requirements and finishing, we aim to make your home-building journey more organised and easier to understand. Every family has a different idea of what makes a perfect home — whether prioritizing spacious living areas, functional kitchens, additional bedrooms, parking space, balconies, or outdoor zones.
+                    From initial planning and design discussions to construction requirements and finishing, we aim to make your home-building journey more organised and easier to understand.
                   </p>
-                  <p className="text-slate-600">
-                    Our <strong className="text-[#0a1931]">House Construction in Salem</strong> services consider layout, room arrangements, space utilisation, ventilation, natural lighting, and practical everyday living — tailored to your plot size and budget.
+                  <p className="text-base font-bold text-[#0a1931] pt-1">
+                    Planning to build your dream home in Salem? Let&apos;s discuss your requirements.
                   </p>
                 </div>
 
-                <div className="pt-2 flex flex-wrap gap-3">
+                <div className="pt-2">
                   <button
+                    type="button"
                     onClick={() => setConsultationOpen(true)}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0a1931] hover:bg-[#F9AE2A] text-white hover:text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#F9AE2A] hover:bg-[#e09210] text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer"
                   >
                     <span>GET A HOME CONSTRUCTION QUOTATION</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
                   </button>
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
-                  >
-                    <span>All Services</span>
-                  </Link>
                 </div>
               </motion.div>
 
-              {/* Right Column: High-Clarity Residential Interior/Exterior Image */}
               <motion.div
                 className="lg:col-span-6"
                 initial={{ opacity: 0, x: 60 }}
@@ -336,28 +276,19 @@ export default function ResidentialConstructionPage() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
                     <Image
                       src="/images/hero-new-1.jpg"
-                      alt="Custom Residential Home Architecture in Salem"
+                      alt="Residential Construction Company in Salem"
                       fill
                       quality={95}
                       unoptimized
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block mb-0.5">
-                        Thoughtful Family Layouts
-                      </span>
-                      <p className="text-sm sm:text-base font-bold">
-                        Ventilation, Natural Light & Personalized Home Design
-                      </p>
-                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="relative aspect-[4/3] overflow-hidden shadow-lg border border-slate-200 bg-slate-900 group">
                       <Image
                         src="/images/service-interior-modular.jpg"
-                        alt="Functional Modular Living & Kitchens"
+                        alt="Residential Living Spaces"
                         fill
                         quality={95}
                         unoptimized
@@ -366,8 +297,8 @@ export default function ResidentialConstructionPage() {
                     </div>
                     <div className="relative aspect-[4/3] overflow-hidden shadow-lg border border-slate-200 bg-slate-900 group">
                       <Image
-                        src="/images/service-interior.jpg"
-                        alt="Bright Spacious Living Area"
+                        src="/images/service-duplex.jpg"
+                        alt="Modern Residential House"
                         fill
                         quality={95}
                         unoptimized
@@ -377,18 +308,66 @@ export default function ResidentialConstructionPage() {
                   </div>
                 </div>
               </motion.div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            4. OUR RESIDENTIAL CONSTRUCTION SERVICES (3 Core Cards with Images)
-           ======================================================== */}
+        {/* House Construction in Salem Based on Your Needs */}
         <section className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              <motion.div
+                className="lg:col-span-5"
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.85 }}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
+                  <Image
+                    src="/images/hero-residential.jpg"
+                    alt="House Construction in Salem Based on Your Needs"
+                    fill
+                    quality={95}
+                    unoptimized
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="lg:col-span-7 space-y-5"
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.85 }}
+              >
+                <h2
+                  className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
+                >
+                  House Construction in Salem Based on Your Needs
+                </h2>
+
+                <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <p>
+                    Every family has a different idea of what makes a perfect home. Some prefer spacious living areas, while others prioritise functional kitchens, additional bedrooms, parking space, balconies or outdoor areas. Your available plot size, family requirements and budget also influence the design.
+                  </p>
+                  <p>
+                    Our House Construction in Salem services focus on understanding these requirements and discussing suitable construction solutions for your property. We consider the layout, room arrangements, space utilisation, ventilation, natural lighting and practical aspects of everyday living.
+                  </p>
+                  <p>
+                    Whether you are planning a compact family home or a spacious residential property, we help you explore designs that suit your needs and available space.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Our Residential Construction Services */}
+        <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -396,44 +375,29 @@ export default function ResidentialConstructionPage() {
               transition={{ duration: 0.7 }}
               className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider mb-4">
-                <Layers className="w-4 h-4 text-[#f5a623]" />
-                <span>Core Residential Solutions</span>
-              </div>
               <h2
-                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight mb-3"
+                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 Our Residential Construction Services
               </h2>
-              <p className="text-sm sm:text-base text-slate-600">
-                Dedicated construction pathways for individual family houses, personalized villas, and brand-new residential plots across Salem.
-              </p>
             </motion.div>
           </div>
 
           <ServiceDetailRunnableCards
             items={residentialServicesCards}
-            defaultCtaLabel="Enquire Now"
+            showCtaButton={false}
             onEnquire={() => setConsultationOpen(true)}
           />
         </section>
 
-
-        {/* ========================================================
-            5. WHY CHOOSE SASHTI CONSTRUCTION FOR YOUR HOME? (Navy Showcase)
-           ======================================================== */}
+        {/* Why Choose Sashti Construction for Your Home? */}
         <section className="py-16 sm:py-24 bg-[#031A3E] text-white relative overflow-hidden">
           <div className="absolute top-1/4 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
             <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold text-xs uppercase tracking-wider mb-3">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#F9AE2A]" />
-                <span>Home Construction Company in Salem</span>
-              </div>
               <h2
                 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -441,45 +405,42 @@ export default function ResidentialConstructionPage() {
                 Why Choose Sashti Construction for Your Home?
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Choosing the right Home Construction Company in Salem is important when planning a home that meets your family's needs. You need a construction partner who understands your requirements, communicates clearly and helps you make informed decisions.
+                Choosing the right Home Construction Company in Salem is important when planning a home that meets your family&apos;s needs. You need a construction partner who understands your requirements, communicates clearly and helps you make informed decisions.
               </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              
-              {/* 5 Detailed Pillars */}
-              <div className="lg:col-span-7 space-y-4">
-                {whyChooseResidential.map((item, wIdx) => {
-                  const Icon = item.icon;
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {whyChooseResidential.map((reason, rIdx) => {
+                  const Icon = reason.icon;
                   return (
                     <motion.div
-                      key={wIdx}
-                      initial={{ opacity: 0, x: -35 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      key={rIdx}
+                      initial={{ opacity: 0, y: 25 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.5, delay: wIdx * 0.07 }}
-                      className="p-5 bg-white/5 border border-white/10 hover:border-[#F9AE2A]/60 hover:bg-white/10 transition-all flex items-start gap-4"
+                      transition={{ duration: 0.5, delay: rIdx * 0.07 }}
+                      className={`p-5 bg-white/5 border border-white/10 hover:border-[#F9AE2A]/60 hover:bg-white/10 transition-all ${
+                        rIdx === whyChooseResidential.length - 1 ? "sm:col-span-2" : ""
+                      }`}
                     >
-                      <div className="w-10 h-10 bg-amber-500/20 text-[#F9AE2A] flex items-center justify-center shrink-0 mt-0.5">
-                        <Icon className="w-5 h-5" />
+                      <div className="w-9 h-9 bg-amber-500/20 text-[#F9AE2A] flex items-center justify-center mb-3">
+                        <Icon className="w-4 h-4" />
                       </div>
-                      <div>
-                        <h3
-                          className="text-sm sm:text-base font-bold text-white mb-1"
-                          style={{ fontFamily: "'Outfit', sans-serif" }}
-                        >
-                          {item.title}
-                        </h3>
-                        <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
+                      <h3
+                        className="text-sm sm:text-base font-bold text-white mb-1.5"
+                        style={{ fontFamily: "'Outfit', sans-serif" }}
+                      >
+                        {reason.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        {reason.description}
+                      </p>
                     </motion.div>
                   );
                 })}
               </div>
 
-              {/* Supporting Architectural Image */}
               <motion.div
                 className="lg:col-span-5"
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -489,84 +450,49 @@ export default function ResidentialConstructionPage() {
               >
                 <div className="relative aspect-[4/5] overflow-hidden border-2 border-white/15 shadow-2xl bg-slate-900 group">
                   <Image
-                    src="/images/hero-new-3.jpg"
-                    alt="Sashti Construction Residential Home Design and Execution"
+                    src="/images/hero-clarity-3.jpg"
+                    alt="Sashti Construction Residential Villa in Salem"
                     fill
                     quality={95}
                     unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 p-5 bg-[#031A3E]/95 border border-[#F9AE2A]/35 backdrop-blur-md">
-                    <div className="flex items-start gap-3">
-                      <Sun className="w-5 h-5 text-[#F9AE2A] shrink-0 mt-0.5" />
-                      <div>
-                        <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block mb-1">
-                          Design + Execution
-                        </span>
-                        <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium">
-                          Includes architectural planning, 2D plans, 3D elevation previews, Vastu alignment & interior designing.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </motion.div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            6. RESIDENTIAL BUILDING CONTRACTORS IN SALEM (Split Image Showcase)
-           ======================================================== */}
+        {/* Residential Building Contractors in Salem */}
         <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              
-              {/* Left Image */}
               <motion.div
-                className="lg:col-span-6"
+                className="lg:col-span-5"
                 initial={{ opacity: 0, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85 }}
               >
-                <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
+                <div className="relative aspect-[4/3] overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
                   <Image
                     src="/images/service-engineer-salem.jpg"
-                    alt="Residential Building Contractors in Salem - Sashti Construction"
+                    alt="Residential Building Contractors in Salem"
                     fill
                     quality={95}
                     unoptimized
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block mb-0.5">
-                      Organized Home Contracting
-                    </span>
-                    <p className="text-sm sm:text-base font-bold">
-                      Dedicated On-Site Supervision & Transparent Costing in Salem
-                    </p>
-                  </div>
                 </div>
               </motion.div>
 
-              {/* Right Copy */}
               <motion.div
-                className="lg:col-span-6 space-y-6"
+                className="lg:col-span-7 space-y-5"
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85 }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <HardHat className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>Contractors You Can Rely On</span>
-                </div>
-
                 <h2
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -576,7 +502,7 @@ export default function ResidentialConstructionPage() {
 
                 <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                   <p>
-                    If you are looking for <strong className="text-slate-900">Residential Building Contractors in Salem</strong>, choosing a team that understands your house construction requirements is an important step.
+                    If you are looking for Residential Building Contractors in Salem, choosing a team that understands your house construction requirements is an important step.
                   </p>
                   <p>
                     At Sashti Construction, we discuss your project requirements, construction scope, specifications, materials, design preferences and budget expectations. Whether you are planning a new independent house, a villa or a multi-storey residential building, we can help you explore suitable solutions based on your project.
@@ -585,41 +511,22 @@ export default function ResidentialConstructionPage() {
                     Our goal is to make the construction process more organised by understanding your expectations and discussing the important aspects of your home before proceeding.
                   </p>
                 </div>
-
-                <button
-                  onClick={() => setConsultationOpen(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0a1931] hover:bg-[#F9AE2A] text-white hover:text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md cursor-pointer"
-                >
-                  <span>Schedule a Site Consultation</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
               </motion.div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            7. OUR HOME CONSTRUCTION PROCESS (5 Steps + Dual Images)
-           ======================================================== */}
+        {/* Our Home Construction Process */}
         <section className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              
-              {/* Left Column: Workflow Heading & Dual Images */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               <motion.div
-                className="lg:col-span-5 space-y-6"
+                className="lg:col-span-5 lg:sticky lg:top-28 space-y-6"
                 initial={{ opacity: 0, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85 }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <Compass className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>5-Stage Workflow</span>
-                </div>
-
                 <h2
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -627,15 +534,11 @@ export default function ResidentialConstructionPage() {
                   Our Home Construction Process
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  From plot analysis and architectural room planning to structural execution and finishing review, we organize every stage clearly.
-                </p>
-
-                <div className="grid grid-cols-2 gap-4 pt-1">
+                <div className="grid grid-cols-2 gap-4">
                   <div className="relative aspect-[4/3] overflow-hidden shadow-lg border border-slate-200 bg-slate-900 group">
                     <Image
                       src="/images/service-architectural.jpg"
-                      alt="Architectural House Plan"
+                      alt="Residential Layout and Planning"
                       fill
                       quality={95}
                       unoptimized
@@ -644,8 +547,8 @@ export default function ResidentialConstructionPage() {
                   </div>
                   <div className="relative aspect-[4/3] overflow-hidden shadow-lg border border-slate-200 bg-slate-900 group">
                     <Image
-                      src="/images/service-elevation.jpg"
-                      alt="3D Home Elevation Visualization"
+                      src="/images/service-vastu.jpg"
+                      alt="Design and Specifications"
                       fill
                       quality={95}
                       unoptimized
@@ -655,7 +558,6 @@ export default function ResidentialConstructionPage() {
                 </div>
               </motion.div>
 
-              {/* Right Column: 5 Animated Process Steps */}
               <div className="lg:col-span-7 space-y-4">
                 {homeConstructionProcess.map((item, sIdx) => {
                   const Icon = item.icon;
@@ -668,13 +570,8 @@ export default function ResidentialConstructionPage() {
                       transition={{ duration: 0.55, delay: sIdx * 0.08 }}
                       className="p-5 sm:p-6 bg-white border border-slate-200/90 hover:border-amber-400 shadow-xs hover:shadow-lg transition-all flex items-start gap-4 group"
                     >
-                      <div className="flex flex-col items-center shrink-0">
-                        <div className="w-11 h-11 bg-[#031A3E] group-hover:bg-[#F9AE2A] text-[#F9AE2A] group-hover:text-slate-950 flex items-center justify-center transition-colors">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <span className="text-[10px] font-black text-slate-400 mt-1.5 tracking-widest">
-                          STEP {item.step}
-                        </span>
+                      <div className="w-11 h-11 bg-[#031A3E] group-hover:bg-[#F9AE2A] text-[#F9AE2A] group-hover:text-slate-950 flex items-center justify-center shrink-0 transition-colors">
+                        <Icon className="w-5 h-5" />
                       </div>
                       <div>
                         <h3
@@ -691,20 +588,14 @@ export default function ResidentialConstructionPage() {
                   );
                 })}
               </div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            8. HOME CONSTRUCTION SERVICES IN SALEM FOR DIFFERENT HOME TYPES
-           ======================================================== */}
+        {/* Home Construction Services in Salem for Different Home Types */}
         <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-b border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              
-              {/* Left Column: 8 Residential Home Types Checklist */}
               <motion.div
                 className="lg:col-span-7 space-y-6"
                 initial={{ opacity: 0, x: -50 }}
@@ -712,11 +603,6 @@ export default function ResidentialConstructionPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85 }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <Home className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>Property Types We Build</span>
-                </div>
-
                 <h2
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -728,23 +614,19 @@ export default function ResidentialConstructionPage() {
                   Our Home Construction Services in Salem cater to different residential requirements, including:
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {residentialHomeTypes.map((homeType, idx) => (
-                    <motion.div
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  {residentialHomeTypes.map((type, idx) => (
+                    <div
                       key={idx}
-                      initial={{ opacity: 0, y: 15 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.4, delay: idx * 0.05 }}
-                      className="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200/90 hover:border-amber-400 transition-colors shadow-xs"
+                      className="flex items-start gap-2.5 p-3.5 bg-slate-50 border border-slate-200/90 hover:border-amber-400 transition-colors"
                     >
                       <div className="w-5 h-5 bg-amber-500/20 text-[#e09210] flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </div>
-                      <span className="text-xs sm:text-sm font-bold text-[#0a1931] leading-snug">
-                        {homeType}
+                      <span className="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
+                        {type}
                       </span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
 
@@ -753,7 +635,6 @@ export default function ResidentialConstructionPage() {
                 </p>
               </motion.div>
 
-              {/* Right Column: Luxury Residence Photo */}
               <motion.div
                 className="lg:col-span-5"
                 initial={{ opacity: 0, x: 50 }}
@@ -761,59 +642,36 @@ export default function ResidentialConstructionPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85 }}
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
+                <div className="relative aspect-[4/5] overflow-hidden shadow-2xl border-2 border-slate-200 bg-slate-900 group">
                   <Image
-                    src="/images/hero-clarity-3.jpg"
-                    alt="Modern Luxury Homes and Villas in Salem"
+                    src="/images/hero-clarity-1.jpg"
+                    alt="Home Construction Services in Salem for Different Home Types"
                     fill
                     quality={95}
                     unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 p-4 bg-[#031A3E]/95 border border-white/15 text-white">
-                    <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block mb-1">
-                      Custom Residential Options
-                    </span>
-                    <p className="text-sm font-bold">
-                      Independent Houses, Duplexes & Contemporary Luxury Villas
-                    </p>
-                  </div>
                 </div>
               </motion.div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            9. FREQUENTLY ASKED QUESTIONS (8 Residential FAQs + Salem Coverage)
-           ======================================================== */}
+        {/* Frequently Asked Questions */}
         <section className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider mb-4">
-                <HelpCircle className="w-3.5 h-3.5 text-[#f5a623]" />
-                <span>House Construction FAQs</span>
-              </div>
               <h2
-                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight mb-3"
+                className="text-3xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 Frequently Asked Questions
               </h2>
-              <p className="text-sm sm:text-base text-slate-600">
-                Answers to common questions about house construction cost, timelines, custom plans, Vastu, and quotations in Salem.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              
-              {/* Left Sticky Column: Photo + Salem Zones */}
               <motion.div
-                className="lg:col-span-5 lg:sticky lg:top-28 space-y-6"
+                className="lg:col-span-5 lg:sticky lg:top-28"
                 initial={{ opacity: 0, x: -40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -822,41 +680,15 @@ export default function ResidentialConstructionPage() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xl border border-slate-200 bg-slate-900 group">
                   <Image
                     src="/images/service-construction.jpg"
-                    alt="Residential House Construction Inspection in Salem"
+                    alt="Residential Construction in Salem"
                     fill
                     quality={95}
                     unoptimized
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-[11px] font-bold text-[#F9AE2A] uppercase tracking-wider block">
-                      Plot Evaluation & Estimation
-                    </span>
-                    <p className="text-sm font-bold">On-Site Plot Visits Across Salem City</p>
-                  </div>
-                </div>
-
-                {/* Salem Zones Card */}
-                <div className="p-5 bg-white border border-slate-200 shadow-xs">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#0a1931] mb-3 flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#e09210]" />
-                    <span>Home Construction Zones Across Salem</span>
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {salemLocations.map((loc) => (
-                      <span
-                        key={loc}
-                        className="px-2.5 py-1 bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700"
-                      >
-                        {loc}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </motion.div>
 
-              {/* Right Column: 8 Interactive Accordion Questions */}
               <div className="lg:col-span-7 space-y-3.5">
                 {residentialFaqs.map((faq, idx) => {
                   const isOpen = openFaqIndex === idx;
@@ -870,7 +702,7 @@ export default function ResidentialConstructionPage() {
                       className={`border transition-all duration-300 shadow-xs ${
                         isOpen
                           ? "border-amber-400 bg-white ring-1 ring-amber-400/40 shadow-md"
-                          : "border-slate-200 bg-white hover:border-amber-300"
+                          : "border-slate-200 bg-white/80 hover:border-amber-300"
                       }`}
                     >
                       <button
@@ -886,7 +718,7 @@ export default function ResidentialConstructionPage() {
                             }`}
                             style={{ fontFamily: "'Outfit', sans-serif" }}
                           >
-                            {faq.number}
+                            {idx + 1}
                           </span>
                           <span
                             className="text-sm sm:text-base font-bold text-[#0a1931]"
@@ -911,22 +743,13 @@ export default function ResidentialConstructionPage() {
                   );
                 })}
               </div>
-
             </div>
           </div>
         </section>
 
-
-        {/* ========================================================
-            10. FINAL CTA SECTION: LET'S BUILD YOUR DREAM HOME WITH SASHTI CONSTRUCTION
-           ======================================================== */}
+        {/* Final CTA Section */}
         <section className="py-16 sm:py-24 bg-[#F9AE2A] text-[#031A3E] relative overflow-hidden">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#031A3E]/10 border border-[#031A3E]/25 text-[#031A3E] font-bold text-xs uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#031A3E]" />
-              <span>Ready to Plan Your Home?</span>
-            </div>
-
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-5">
             <h2
               className="text-3xl sm:text-5xl font-black text-[#031A3E] tracking-tight leading-tight"
               style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -934,12 +757,15 @@ export default function ResidentialConstructionPage() {
               Let&apos;s Build Your Dream Home with Sashti Construction
             </h2>
 
-            <div className="space-y-3 text-base sm:text-lg text-slate-950 font-medium max-w-2xl mx-auto leading-relaxed">
+            <div className="space-y-3 text-sm sm:text-base text-slate-950 font-medium max-w-3xl mx-auto leading-relaxed">
               <p>
                 Your dream home begins with a clear plan and the right construction partner. Whether you are planning an individual house, a modern villa or a family home, Sashti Construction is ready to discuss your requirements.
               </p>
-              <p className="text-slate-900 font-normal text-sm sm:text-base">
-                If you are searching for a Residential Construction Company in Salem, connect with our team to discuss your plot, home design, budget expectations and construction requirements. Let&apos;s plan a home that reflects your vision, lifestyle and family&apos;s needs.
+              <p>
+                If you are searching for a Residential Construction Company in Salem, connect with our team to discuss your plot, home design, budget expectations and construction requirements.
+              </p>
+              <p className="font-bold text-[#031A3E]">
+                Let&apos;s plan a home that reflects your vision, lifestyle and family&apos;s needs.
               </p>
             </div>
 
@@ -962,19 +788,15 @@ export default function ResidentialConstructionPage() {
             </div>
           </div>
         </section>
-
       </main>
 
-      {/* 11. Shared Footer */}
       <Footer onOpenConsultation={() => setConsultationOpen(true)} />
 
-      {/* 12. Consultation Modal */}
       <ConsultationModal
         isOpen={consultationOpen}
         onClose={() => setConsultationOpen(false)}
         defaultService="Residential Building Construction"
       />
-
     </div>
   );
 }

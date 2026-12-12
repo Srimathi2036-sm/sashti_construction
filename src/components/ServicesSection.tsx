@@ -1,20 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React from "react";
+import Link from "next/link";
 import { LayoutGrid, Card } from "@/components/ui/layout-grid";
-import { 
-  Building, 
-  Home, 
-  Briefcase, 
-  Palette, 
-  Compass, 
-  Layers, 
-  ArrowRight, 
-  CheckCircle,
-  PhoneCall,
-  Sparkles
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export interface ServiceItem {
   id: string;
@@ -23,6 +12,7 @@ export interface ServiceItem {
   description: string;
   buttonLabel: string;
   image: string;
+  href?: string;
   icon?: React.ReactNode;
   highlights: string[];
 }
@@ -32,142 +22,129 @@ export const servicesData: ServiceItem[] = [
     id: "building-construction",
     title: "Building Construction",
     category: "construction",
-    description: "Planning to build a new property? Sashti Construction provides end-to-end building construction solutions based on your project requirements. We consider structural needs, space utilisation, branded raw materials, soil stability, and finishing preferences to create durable, functional buildings tailored to your objectives.",
+    description:
+      "Planning to build a new property? Sashti Construction provides building construction solutions based on your project requirements. We consider structural needs, space utilisation, materials and finishing preferences to help create a functional building suited to your objectives.",
     buttonLabel: "Explore Building Construction",
+    href: "/services/building-construction",
     image: "/images/service-construction.jpg",
-    highlights: ["IS Standard Steel & Concrete", "Supervised Site Execution", "Stage-wise Quality Inspection", "Strict On-Time Delivery"],
+    highlights: [],
   },
   {
     id: "residential-construction",
     title: "Residential Building Construction",
     category: "construction",
-    description: "Build a home that suits your family lifestyle and future needs. From luxury contemporary villas to independent duplex homes in Salem, we focus on functional layouts, thoughtful natural lighting, cross-ventilation, and quality-driven construction.",
+    description:
+      "Build a home that suits your lifestyle and future needs. We focus on functional layouts, thoughtful planning and quality-driven construction for comfortable residential spaces.",
     buttonLabel: "Explore Residential Construction",
+    href: "/services/residential-construction",
     image: "/images/realestate-villa.jpg",
-    highlights: ["Custom Luxury Villas", "100% Vastu-Compliant Layouts", "Duplex & Multi-Storey Homes", "Termite & Moisture Proofing"],
+    highlights: [],
   },
   {
     id: "commercial-construction",
     title: "Commercial Building Construction",
     category: "construction",
-    description: "Develop practical and professionally designed commercial spaces that support your business operations, customer footfall, and long-term asset value. Designed for high durability, compliance, and energy efficiency.",
+    description:
+      "Develop practical and professionally designed commercial spaces that support your business operations, customer experience and long-term requirements.",
     buttonLabel: "Explore Commercial Construction",
+    href: "/services/commercial-construction",
     image: "/images/hero-commercial.jpg",
-    highlights: ["Corporate Offices & IT Hubs", "Retail Showrooms & Complexes", "Heavy-load Structural Framing", "Salem Municipal Sanctioning"],
+    highlights: [],
   },
   {
     id: "interior-designing",
     title: "Interior Designing",
     category: "design",
-    description: "Enhance your living and working environments with well-planned interiors. We focus on modern aesthetics, warm ambient lighting, space-saving modular furniture, and ergonomic space utilisation.",
+    description:
+      "Enhance your living and working environments with well-planned interiors. We focus on aesthetics, lighting, furniture placement and efficient space utilisation.",
     buttonLabel: "Explore Interior Designing",
+    href: "/services/interior-designing",
     image: "/images/service-interior.jpg",
-    highlights: ["Modular Kitchens & Wardrobes", "False Ceiling & Profile Lighting", "Premium Woodwork & Veneers", "Turnkey Furnishing & Styling"],
+    highlights: [],
   },
   {
     id: "architectural-planning",
     title: "Architectural Planning",
     category: "design",
-    description: "Give your construction project a strong foundation with carefully considered architectural plans. We focus on optimal floor layouts, functionality, wind direction, sunlight orientation, and municipal sanction drawings.",
+    description:
+      "Give your project a strong foundation with carefully considered architectural plans. We focus on layouts, functionality, ventilation and effective use of available space.",
     buttonLabel: "Explore Architectural Planning",
+    href: "/services",
     image: "/images/service-architectural.jpg",
-    highlights: ["Approved Municipal Blueprints", "Sunlight & Wind Orientation Mapping", "Structural Engineering Calculations", "Optimum Carpet-Area Utilization"],
+    highlights: [],
   },
   {
-    id: "2d-3d-elevation",
-    title: "2D & 3D Elevation Planning",
+    id: "2d-elevation-planning",
+    title: "2D Elevation Planning",
     category: "elevation",
-    description: "Understand and finalise your building's exterior appearance before pouring concrete. We provide detailed 2D dimensional elevations and photorealistic 3D day/night architectural renderings.",
-    buttonLabel: "Explore 2D & 3D Elevation",
+    description:
+      "Understand your building's exterior design through detailed 2D elevation drawings. Visualise proportions, structural arrangements and architectural elements before construction.",
+    buttonLabel: "Explore 2D Elevation Planning",
+    href: "/services",
     image: "/images/service-elevation.jpg",
-    highlights: ["Photorealistic 3D Day/Night Views", "Stone Cladding & Exterior Textures", "Facade Lighting Simulation", "Precise 2D Dimensional Blueprints"],
+    highlights: [],
   },
   {
-    id: "structural-renovation",
-    title: "Structural Engineering & Renovation",
-    category: "construction",
-    description: "Ensure long-term structural safety and stability. We conduct foundation soil testing, seismic safety audits, structural retrofitting, and comprehensive renovation across Salem.",
-    buttonLabel: "Explore Structural Engineering",
-    image: "/images/service-engineer-salem.jpg",
-    highlights: ["Soil Stability & Footing Design", "Seismic Safety Audits", "Structural Retrofitting", "Full Home Remodeling"],
+    id: "3d-elevation-planning",
+    title: "3D Elevation Planning",
+    category: "elevation",
+    description:
+      "Visualise your future building with detailed 3D elevation designs. Explore exterior colours, textures, architectural styles and design possibilities before finalising your project.",
+    buttonLabel: "Explore 3D Elevation Planning",
+    href: "/services",
+    image: "/images/hero-clarity-3.jpg",
+    highlights: [],
+  },
+  {
+    id: "vastu-plan-services",
+    title: "Vastu Plan Services",
+    category: "design",
+    description:
+      "Plan your home or commercial property with Vastu-based layout considerations. We help incorporate traditional Vastu principles into building layouts, including room positioning, entrance orientation and space arrangements, while considering practical requirements and architectural design.",
+    buttonLabel: "Explore Vastu Planning",
+    href: "/services",
+    image: "/images/service-villa-luxury.jpg",
+    highlights: [],
   },
 ];
 
 interface ServicesSectionProps {
-  onSelectService: (service: ServiceItem) => void;
+  onSelectService?: (service: ServiceItem) => void;
 }
 
-export default function ServicesSection({ onSelectService }: ServicesSectionProps) {
-  // Helper to render expanded card detail content shortly and compactly
+export default function ServicesSection({}: ServicesSectionProps) {
   const renderDetailContent = (service: ServiceItem) => {
     return (
-      <div className="space-y-3 p-4 sm:p-6 text-left">
-        {/* Category Badge */}
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[#f5a623] text-[11px] font-bold uppercase tracking-wider">
-          <Sparkles className="w-3 h-3" />
-          <span>{service.category.toUpperCase()} SOLUTIONS</span>
-        </div>
-
-        {/* Short & crisp Title */}
-        <h3 
+      <div className="space-y-4 p-4 sm:p-6 text-left">
+        <h3
           className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug"
           style={{ fontFamily: "'Outfit', sans-serif" }}
         >
           {service.title}
         </h3>
 
-        {/* Short 2-line Description */}
-        <p 
-          className="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-2 sm:line-clamp-3"
+        <p
+          className="text-xs sm:text-sm text-slate-200 leading-relaxed"
           style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
         >
           {service.description}
         </p>
 
-        {/* Deliverables Checklist - Compact 2-column pills */}
-        <div className="pt-1">
-          <div className="text-[10px] uppercase tracking-wider text-amber-400 font-bold mb-2">
-            Key Specifications:
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            {service.highlights.slice(0, 4).map((h, i) => (
-              <div key={i} className="flex items-center gap-1.5 text-xs text-slate-100 bg-white/10 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
-                <CheckCircle className="w-3.5 h-3.5 text-[#f5a623] shrink-0" />
-                <span className="truncate">{h}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Action Buttons inside Expanded Detail */}
-        <div className="pt-2 flex flex-wrap items-center gap-2.5">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelectService(service);
-            }}
+        <div className="pt-2">
+          <Link
+            href={service.href || "/services"}
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f5a623] to-[#e09210] hover:from-[#ffb833] hover:to-[#f5a623] text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition-all transform hover:-translate-y-0.5"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
-            <span>Book Consultation</span>
+            <span>{service.buttonLabel}</span>
             <ArrowRight className="w-3.5 h-3.5 text-slate-950 stroke-[3]" />
-          </button>
-
-          <a
-            href="tel:+918098030257"
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs border border-white/20 backdrop-blur-md transition-colors"
-            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            <PhoneCall className="w-3.5 h-3.5 text-[#f5a623]" />
-            <span>Call +91 80980 30257</span>
-          </a>
+          </Link>
         </div>
       </div>
     );
   };
 
-  // Build exactly 7 LayoutGrid Cards (3-column balanced bento)
   const layoutCards: Card[] = [
     {
       id: 1,
@@ -204,73 +181,76 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
     {
       id: 5,
       title: "Architectural Planning",
-      category: "Vastu & Blueprints",
-      className: "col-span-1",
+      category: "Layouts & Ventilation",
+      className: "md:col-span-2",
       thumbnail: "/images/service-architectural.jpg",
       content: renderDetailContent(servicesData[4]),
     },
     {
       id: 6,
-      title: "2D & 3D Elevation Planning",
-      category: "Photorealistic 3D",
+      title: "2D Elevation Planning",
+      category: "Exterior Drawings",
       className: "col-span-1",
       thumbnail: "/images/service-elevation.jpg",
       content: renderDetailContent(servicesData[5]),
     },
     {
       id: 7,
-      title: "Structural Engineering & Renovation",
-      category: "Audits & Remodeling",
+      title: "3D Elevation Planning",
+      category: "Photorealistic 3D",
       className: "col-span-1",
-      thumbnail: "/images/service-engineer-salem.jpg",
+      thumbnail: "/images/hero-clarity-3.jpg",
       content: renderDetailContent(servicesData[6]),
+    },
+    {
+      id: 8,
+      title: "Vastu Plan Services",
+      category: "Vastu & Layouts",
+      className: "md:col-span-2",
+      thumbnail: "/images/service-villa-luxury.jpg",
+      content: renderDetailContent(servicesData[7]),
     },
   ];
 
   return (
-    <>
-      {/* 1. Services Main Content */}
-      <section id="services" className="pt-20 lg:pt-28 pb-8 sm:pb-12 bg-slate-50 relative overflow-hidden">
-        
-        {/* Decorative background grid */}
-        <div 
-          className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-          style={{
-            backgroundImage: "linear-gradient(#0a1931 1px, transparent 1px), linear-gradient(90deg, #0a1931 1px, transparent 1px)",
-            backgroundSize: "32px 32px"
-          }}
-        />
+    <section id="services" className="pt-20 lg:pt-28 pb-8 sm:pb-12 bg-slate-50 relative overflow-hidden">
+      {/* Decorative background grid */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(#0a1931 1px, transparent 1px), linear-gradient(90deg, #0a1931 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          {/* Header Section (Requested exact titles) */}
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[#e09210] font-bold text-xs uppercase tracking-wider mb-4">
-              <span>Our Construction and Design Services</span>
-            </div>
-
-            <h2 
-              className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0a1931] tracking-tight leading-tight mb-4"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              Complete Building Solutions Under One Roof
-            </h2>
-
-            <p 
-              className="text-base sm:text-lg text-slate-600 leading-relaxed"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              Explore our architectural engineering services. Click on any layout card to reveal full project specifications, key deliverables, and design solutions.
-            </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header Section */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[#e09210] font-bold text-xs uppercase tracking-wider mb-4">
+            <span>Our Construction and Design Services</span>
           </div>
 
-          {/* Interactive LayoutGrid Bento with 7 Layout Designs directly (Filter options removed) */}
-          <div className="w-full">
-            <LayoutGrid cards={layoutCards} />
-          </div>
+          <h2
+            className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0a1931] tracking-tight leading-tight mb-4"
+            style={{ fontFamily: "'Outfit', sans-serif" }}
+          >
+            Complete Building Solutions Under One Roof
+          </h2>
 
+          <p
+            className="text-base sm:text-lg text-slate-600 leading-relaxed"
+            style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          >
+            We offer a range of construction and design services to meet different property requirements. Our solutions focus on quality, functionality, design and effective space utilisation.
+          </p>
         </div>
-      </section>
-    </>
+
+        {/* Interactive LayoutGrid Bento with all 8 Services */}
+        <div className="w-full">
+          <LayoutGrid cards={layoutCards} />
+        </div>
+      </div>
+    </section>
   );
 }

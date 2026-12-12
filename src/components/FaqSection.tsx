@@ -13,37 +13,36 @@ const faqData = [
   {
     number: "01",
     question: "What construction services does Sashti Construction provide?",
-    answer: "We offer end-to-end building construction including residential villas, commercial complexes, turnkey structural execution, interior designing, architectural planning, 2D elevation, and photorealistic 3D elevations.",
+    answer:
+      "We offer residential building construction, commercial building construction, interior designing, architectural planning, 2D elevation planning and 3D elevation planning.",
     category: "Services",
   },
   {
     number: "02",
     question: "Do you provide both residential and commercial construction?",
-    answer: "Yes. We execute independent homes, luxury residential villas, and commercial multi-storey developments across Salem and Tamil Nadu, ensuring full compliance with local municipal building regulations.",
+    answer:
+      "Yes. We provide construction solutions for residential properties and commercial developments based on individual project requirements.",
     category: "Coverage",
   },
   {
     number: "03",
     question: "Can I get 2D and 3D elevation designs for my building?",
-    answer: "Yes. We produce accurate 2D structural blueprints and realistic 3D elevation renderings to help you visualise and finalise the exact exterior and interior appearance of your property before construction begins.",
+    answer:
+      "Yes. We provide 2D and 3D elevation planning to help you understand and finalise your building's exterior appearance.",
     category: "Design",
   },
   {
     number: "04",
     question: "Do you offer architectural planning before construction?",
-    answer: "Yes. Our senior architects develop comprehensive architectural layouts, Vastu-aligned floor plans, structural engineering drawings, and functional room arrangements tailored to your plot dimensions.",
+    answer:
+      "Yes. Architectural planning is available to help organise building layouts, room arrangements and functional requirements before construction begins.",
     category: "Planning",
   },
   {
     number: "05",
-    question: "How long does home construction take in Salem?",
-    answer: "A standard independent residential home (1,500 – 3,000 sq.ft) typically takes between 6 to 9 months from foundation to final paint handover, with scheduled weekly milestone reviews and transparent material checks.",
-    category: "Timeline",
-  },
-  {
-    number: "06",
     question: "How can I discuss my construction requirements?",
-    answer: "You can reach Sashti Construction via phone (+91 80980 30257), send a WhatsApp inquiry, or book an on-site consultation. Our senior civil team will visit your site in Salem and provide a comprehensive, transparent estimate.",
+    answer:
+      "You can contact Sashti Construction to discuss your project, share your requirements and arrange an initial consultation.",
     category: "Process",
   },
 ];

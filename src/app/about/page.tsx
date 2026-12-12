@@ -367,7 +367,7 @@ export default function AboutPage() {
                       Visionary Commercial & Residential Landmarks
                     </span>
                     <p className="text-sm sm:text-base font-bold text-white drop-shadow">
-                      Engineering Salem's Urban Future with Sustainable Craftsmanship
+                      Engineering Salem&apos;s Urban Future with Sustainable Craftsmanship
                     </p>
                   </div>
                 </div>
@@ -573,16 +573,11 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
             <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold text-xs uppercase tracking-wider mb-3 shadow-xs">
-                <Award className="w-3.5 h-3.5 text-[#F9AE2A]" />
-                <span>Why Choose Sashti Construction?</span>
-              </div>
-
               <h2 
                 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4"
                 style={{ fontFamily: "'Outfit', sans-serif" }}
               >
-                Your Trusted Building Partner in Salem
+                Why Choose Sashti Construction?
               </h2>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
@@ -704,11 +699,6 @@ export default function AboutPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.8 }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider shadow-xs">
-                  <MapPin className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>Local Salem Presence</span>
-                </div>
-
                 <h2 
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}

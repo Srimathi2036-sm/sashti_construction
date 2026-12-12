@@ -605,7 +605,7 @@ export default function ServicesPage() {
           eyebrow="CONSTRUCTION AND DESIGN SERVICES IN SALEM"
           titlePrefix="Complete Construction Solutions for"
           titleHighlight="Your Dream Property"
-          description="At Sashti Construction, we provide comprehensive construction and design services in Salem to help homeowners, property owners and businesses turn their ideas into functional, well-planned spaces."
+          description="Explore our construction, architectural, interior and planning services to find the right solution for your project."
           backgroundImage="/images/hero-clarity-2.jpg"
           imageAlt="Sashti Construction - Construction and Design Services in Salem"
           slides={[
@@ -615,6 +615,7 @@ export default function ServicesPage() {
           ]}
           primaryCtaLabel="Explore Our Services"
           primaryTargetId="our-construction-services"
+          showPrimaryCta
           secondaryCtaLabel="Get a Free Consultation"
           onSecondaryClick={() => handleOpenConsultation()}
         />
@@ -637,21 +638,16 @@ export default function ServicesPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/15 border border-amber-500/35 text-[#e09210] font-bold text-xs uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5 text-[#f5a623]" />
-                  <span>Planning to Execution in Salem</span>
-                </div>
-
                 <h2
                   className="text-2xl sm:text-4xl font-extrabold text-[#0a1931] tracking-tight leading-tight"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  Organized Solutions From Planning to Execution
+                  About Our Services
                 </h2>
 
                 <div className="space-y-4 text-base text-slate-700 leading-relaxed">
                   <p className="border-l-3 border-[#F9AE2A] pl-4 py-1 text-slate-800">
-                    Whether you are planning to build a new house, develop a commercial property, redesign your interiors or prepare architectural plans, our services are designed to support your project requirements from planning to execution.
+                    At Sashti Construction, we provide comprehensive construction and design services in Salem to help homeowners, property owners and businesses turn their ideas into functional, well-planned spaces. Whether you are planning to build a new house, develop a commercial property, redesign your interiors or prepare architectural plans, our services are designed to support your project requirements from planning to execution.
                   </p>
                   <p className="text-slate-600">
                     Every construction project begins with a vision. Understanding your requirements, available space, budget, design preferences and intended purpose helps us discuss suitable solutions for your property. We focus on practical planning, functionality, design considerations and clear communication to make your construction journey more organized.

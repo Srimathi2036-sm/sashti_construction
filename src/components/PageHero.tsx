@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, LucideIcon } from "lucide-react";
 
 export interface HeroSlideItem {
   image: string;
@@ -29,6 +29,7 @@ interface PageHeroProps {
   primaryCtaLabel?: string;
   primaryTargetId?: string;
   onPrimaryClick?: () => void;
+  showPrimaryCta?: boolean;
   secondaryCtaLabel?: string;
   onSecondaryClick?: () => void;
 }
@@ -42,7 +43,23 @@ export default function PageHero({
   backgroundImage,
   imageAlt,
   slides,
+  primaryCtaLabel,
+  primaryTargetId,
+  onPrimaryClick,
+  showPrimaryCta = false,
 }: PageHeroProps) {
+  const handlePrimaryAction = () => {
+    if (onPrimaryClick) {
+      onPrimaryClick();
+      return;
+    }
+    if (primaryTargetId) {
+      const target = document.getElementById(primaryTargetId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
   const carouselSlides: HeroSlideItem[] =
     slides && slides.length > 0
       ? slides
@@ -152,11 +169,27 @@ export default function PageHero({
 
               {/* Lead Paragraph */}
               <p
-                className="text-base sm:text-[17px] md:text-lg text-slate-100 leading-relaxed font-normal max-w-2xl drop-shadow-md"
+                className={`text-base sm:text-[17px] md:text-lg text-slate-100 leading-relaxed font-normal max-w-2xl drop-shadow-md ${
+                  showPrimaryCta && primaryCtaLabel ? "mb-8" : ""
+                }`}
                 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
                 {description}
               </p>
+
+              {showPrimaryCta && primaryCtaLabel && (
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={handlePrimaryAction}
+                    className="rounded-none inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-gradient-to-r from-[#f5a623] to-[#e09210] hover:from-[#ffb833] hover:to-[#f5a623] text-slate-950 font-black text-sm shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 tracking-wide border-b-2 border-amber-600 cursor-pointer"
+                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  >
+                    <span>{primaryCtaLabel}</span>
+                    <ArrowRight className="w-4 h-4 text-slate-950 stroke-[3]" />
+                  </button>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         </div>

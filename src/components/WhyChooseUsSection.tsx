@@ -1,100 +1,76 @@
 "use client";
 
 import React from "react";
-import { CalendlyCarousel, CarouselItem } from "@/components/ui/connected-carousel";
-import { Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  Sparkles,
+  Layers,
+  Users,
+  Compass,
+  Palette,
+  ShieldCheck,
+  MapPin,
+} from "lucide-react";
 
 interface WhyChooseUsSectionProps {
   onOpenConsultation?: () => void;
 }
 
-const WHY_CHOOSE_ITEMS: CarouselItem[] = [
+const whyChooseReasons = [
   {
-    id: "turnkey-excellence",
-    stat: "15+ Years Construction Excellence",
-    quote:
-      "Our turnkey residential villa execution with stage-by-stage structural curing checks ensured complete peace of mind from foundation to final key handover.",
-    author: "K. Senthil Nathan",
-    role: "Homeowner, Fairlands Salem",
-    defaultImage: "/images/realestate-villa.jpg",
-    selectedImage: "/images/realestate-villa.jpg",
-    alt: "Luxury Residential Villa Construction in Fairlands Salem",
+    title: "Complete Solutions",
+    description:
+      "Residential, commercial, architectural and interior design services in one place.",
+    icon: Layers,
   },
   {
-    id: "salem-projects",
-    stat: "250+ Delivered Projects in Salem & TN",
-    quote:
-      "Sashti Construction planned and executed our multi-storey commercial complex with strict adherence to Salem municipal sanctioning and milestone schedules.",
-    author: "R. Balasubramanian",
-    role: "Commercial Complex Developer, Meyyanur",
-    defaultImage: "/images/hero-commercial.jpg",
-    selectedImage: "/images/hero-commercial.jpg",
-    alt: "Commercial Office Tower in Salem",
+    title: "Customer Focused Approach",
+    description:
+      "Solutions developed around your ideas, preferences and project requirements.",
+    icon: Users,
   },
   {
-    id: "quality-safety",
-    stat: "100% Quality & Safety Standards",
-    quote:
-      "The quality of branded IS-grade steel, concrete curing, soil testing, and seismic structural engineering they delivered surpassed our highest expectations.",
-    author: "Dr. S. Mohanraj",
-    role: "Independent House Owner, Hasthampatti",
-    defaultImage: "/images/service-construction.jpg",
-    selectedImage: "/images/service-construction.jpg",
-    alt: "Structural Civil Engineering in Salem",
+    title: "Functional Planning",
+    description:
+      "Practical layouts designed to make effective use of available space.",
+    icon: Compass,
   },
   {
-    id: "turnkey-solutions",
-    stat: "All-In-One Turnkey Solutions",
-    quote:
-      "From architectural blueprints and 3D elevations to modular interior woodwork and false ceiling styling, getting everything under one roof saved us months of coordination.",
-    author: "V. Anitha & Ramesh",
-    role: "Contemporary Duplex Home, Alagapuram",
-    defaultImage: "/images/service-interior.jpg",
-    selectedImage: "/images/service-interior.jpg",
-    alt: "Modern Interior Designing and Woodwork in Salem",
+    title: "Design Excellence",
+    description:
+      "Attention to architectural details and visual appeal.",
+    icon: Palette,
   },
   {
-    id: "vastu-precision",
-    stat: "100% Vastu & Architectural Precision",
-    quote:
-      "Their senior architects optimized natural cross-ventilation, sunlight mapping, and zero-wasted carpet area while maintaining 100% authentic Vastu compliance.",
-    author: "P. Murugesan",
-    role: "Residential Villa, Ammapet Salem",
-    defaultImage: "/images/service-architectural.jpg",
-    selectedImage: "/images/service-architectural.jpg",
-    alt: "Architectural Planning and Blueprints in Salem",
+    title: "Quality-Focused Execution",
+    description:
+      "Emphasis on suitable materials, workmanship and construction standards.",
+    icon: ShieldCheck,
   },
   {
-    id: "elevation-preview",
-    stat: "Photorealistic 3D Elevation Previews",
-    quote:
-      "Being able to see our home's exact exterior elevation in photorealistic 3D day/night lighting before pouring concrete helped us finalize our dream facade with zero regrets.",
-    author: "T. Saravanan",
-    role: "Modern House Owner, Suramangalam",
-    defaultImage: "/images/service-elevation.jpg",
-    selectedImage: "/images/service-elevation.jpg",
-    alt: "3D Elevation Model and Exterior Facade in Salem",
+    title: "Local Project Understanding",
+    description:
+      "Construction and design solutions for property requirements in Salem.",
+    icon: MapPin,
   },
 ];
 
 export default function WhyChooseUsSection({}: WhyChooseUsSectionProps) {
   return (
-    <section id="why-us" className="pt-10 sm:pt-12 md:pt-14 pb-20 lg:pb-28 bg-white relative overflow-hidden">
-      
+    <section id="why-us" className="pt-10 sm:pt-12 md:pt-14 pb-20 lg:pb-24 bg-white relative overflow-hidden">
       {/* Subtle architectural backdrop accents */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none -z-0" />
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-slate-100 rounded-full blur-3xl pointer-events-none -z-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[#e09210] font-bold text-xs uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5 text-[#f5a623]" />
             <span>Why Choose Sashti Construction?</span>
           </div>
 
-          <h2 
+          <h2
             className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0a1931] tracking-tight leading-tight mb-4"
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
@@ -104,23 +80,55 @@ export default function WhyChooseUsSection({}: WhyChooseUsSectionProps) {
             </span>
           </h2>
 
-          <p 
+          <p
             className="text-base sm:text-lg text-slate-600 leading-relaxed"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
-            Choosing the right construction partner makes a lifelong difference to your property. Explore how our engineering standards, Salem municipal compliance, and transparent milestone tracking deliver excellence.
+            Choosing the right construction partner makes a difference to the overall project experience. At Sashti Construction, we focus on providing solutions that meet your expectations and property requirements.
           </p>
         </div>
 
-        {/* Connected Animated Carousel on Clean White Canvas */}
-        <div className="w-full">
-          <CalendlyCarousel
-            items={WHY_CHOOSE_ITEMS}
-            autoPlayInterval={6000}
-            pauseOnHover={true}
-          />
+        {/* 6 Core Pillars Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {whyChooseReasons.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                className="bg-slate-50 border border-slate-200/80 hover:border-[#F9AE2A] rounded-2xl p-6 shadow-xs hover:shadow-lg transition-all group"
+              >
+                <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-[#e09210] flex items-center justify-center mb-4 group-hover:bg-[#F9AE2A] group-hover:text-slate-950 transition-colors">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3
+                  className="text-lg font-bold text-[#0a1931] mb-2"
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  className="text-sm text-slate-600 leading-relaxed"
+                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                >
+                  {item.description}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
 
+        {/* Closing Callout Copy */}
+        <p
+          className="mt-10 text-center text-sm sm:text-base font-semibold text-[#0a1931] max-w-3xl mx-auto"
+          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+        >
+          Looking for a dependable Construction Company in Salem? Let us help you plan your next project with the right construction and design solutions.
+        </p>
       </div>
     </section>
   );

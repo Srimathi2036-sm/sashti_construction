@@ -165,8 +165,8 @@ export default function MapSection() {
                 </h3>
               </div>
               <div className="text-xs space-y-1 text-slate-700">
-                <p className="font-semibold text-slate-900">Mon – Sat: 9:00 AM – 7:30 PM</p>
-                <p className="text-[11px] text-slate-500">Sunday: Prior appointment site visits only</p>
+                <p className="font-semibold text-slate-900">9:00 AM – 7:00 PM</p>
+                <p className="text-[11px] text-slate-500 font-medium">Open Everyday</p>
               </div>
             </div>
           </motion.div>
