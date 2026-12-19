@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Redirect non-www (sashticonstruction.com) to https://www.sashticonstruction.com/
+RewriteCond %{HTTP_HOST} ^sashticonstruction\.com$ [NC]
+RewriteRule ^(.*)$ https://www.sashticonstruction.com/$1 [R=301,L]
+
+# Enforce HTTPS on www.sashticonstruction.com (proxy/Cloudflare safe)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^(.*)$ https://www.sashticonstruction.com/$1 [R=301,L]
