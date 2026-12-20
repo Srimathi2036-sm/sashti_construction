@@ -40,14 +40,14 @@ export const SITE_ROUTES: SitemapRoute[] = [
     priority: 0.8,
   },
   {
-    path: "/services/architectural-planning/",
+    path: "/services/architectural-planning-salem/",
     changeFrequency: "monthly",
     priority: 0.8,
   },
-  { path: "/services/2d-planning/", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/services/3d-planning/", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services/2d-planning-salem/", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services/3d-planning-salem/", changeFrequency: "monthly", priority: 0.8 },
   {
-    path: "/services/vastu-planning/",
+    path: "/services/vastu-planning-salem/",
     changeFrequency: "monthly",
     priority: 0.8,
   },

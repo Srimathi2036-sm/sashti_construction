@@ -15,5 +15,9 @@ RewriteRule ^(.*)$ https://www.sashticonstruction.com/$1 [R=301,L]
 # Ensure sitemap.xml and robots.txt never 404 due to a trailing slash
 RewriteRule ^(sitemap\.xml|robots\.txt)/$ https://www.sashticonstruction.com/$1 [R=301,L]
 
-# Redirect old building-contractors URL to building-contractors-salem
+# Redirect old service URLs to -salem URLs
 RewriteRule ^services/building-contractors/?$ https://www.sashticonstruction.com/services/building-contractors-salem/ [R=301,L]
+RewriteRule ^services/architectural-planning/?$ https://www.sashticonstruction.com/services/architectural-planning-salem/ [R=301,L]
+RewriteRule ^services/2d-planning/?$ https://www.sashticonstruction.com/services/2d-planning-salem/ [R=301,L]
+RewriteRule ^services/3d-planning/?$ https://www.sashticonstruction.com/services/3d-planning-salem/ [R=301,L]
+RewriteRule ^services/vastu-planning/?$ https://www.sashticonstruction.com/services/vastu-planning-salem/ [R=301,L]

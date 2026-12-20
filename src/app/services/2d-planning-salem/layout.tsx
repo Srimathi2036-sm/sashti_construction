@@ -1,8 +1,8 @@
 import { createCanonicalMetadata } from "@/lib/site";
 
-export const metadata = createCanonicalMetadata("/services/3d-planning/");
+export const metadata = createCanonicalMetadata("/services/2d-planning-salem/");
 
-export default function ThreeDPlanningLayout({
+export default function TwoDPlanningLayout({
   children,
 }: {
   children: React.ReactNode;

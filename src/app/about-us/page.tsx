@@ -74,22 +74,22 @@ export default function AboutPage() {
     {
       title: "Architectural Planning",
       image: "/images/service-architectural.jpg",
-      href: "/services/architectural-planning/",
+      href: "/services/architectural-planning-salem/",
     },
     {
       title: "2D Planning",
       image: "/images/service-elevation.jpg",
-      href: "/services/2d-planning/",
+      href: "/services/2d-planning-salem/",
     },
     {
       title: "3D Planning",
       image: "/images/hero-clarity-3.jpg",
-      href: "/services/3d-planning/",
+      href: "/services/3d-planning-salem/",
     },
     {
       title: "Vastu Planning",
       image: "/images/service-villa-luxury.jpg",
-      href: "/services/vastu-planning/",
+      href: "/services/vastu-planning-salem/",
     },
   ];
 
