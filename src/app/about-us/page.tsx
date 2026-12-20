@@ -69,7 +69,7 @@ export default function AboutPage() {
     {
       title: "Building Contractors",
       image: "/images/service-engineer-salem.jpg",
-      href: "/services/building-contractors/",
+      href: "/services/building-contractors-salem/",
     },
     {
       title: "Architectural Planning",

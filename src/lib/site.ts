@@ -35,7 +35,7 @@ export const SITE_ROUTES: SitemapRoute[] = [
     priority: 0.9,
   },
   {
-    path: "/services/building-contractors/",
+    path: "/services/building-contractors-salem/",
     changeFrequency: "monthly",
     priority: 0.8,
   },

@@ -155,7 +155,7 @@ const designPlanningServices: DetailedServiceItem[] = [
     image: "/images/service-engineer-salem.jpg",
     buttonLabel: "LEARN MORE ABOUT BUILDING CONTRACTORS",
     buttonText: "LEARN MORE ABOUT BUILDING CONTRACTORS",
-    detailHref: "/services/building-contractors/",
+    detailHref: "/services/building-contractors-salem/",
     description:
       "Construction requires coordination, planning and attention to project specifications. Our building contractor services support construction requirements through project coordination, supervision, workmanship considerations and communication. We discuss the scope of work and project expectations to help customers understand the construction requirements and plan their building projects more effectively.",
     paragraphs: [

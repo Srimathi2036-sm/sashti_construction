@@ -8,3 +8,6 @@ RewriteRule ^(.*)$ https://www.sashticonstruction.com/$1 [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^(.*)$ https://www.sashticonstruction.com/$1 [R=301,L]
+
+# Redirect old building-contractors URL to building-contractors-salem
+RewriteRule ^services/building-contractors/?$ https://www.sashticonstruction.com/services/building-contractors-salem/ [R=301,L]
