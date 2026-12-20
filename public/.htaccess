@@ -1,3 +1,6 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
 RewriteEngine On
 
 # Redirect non-www (sashticonstruction.com) to https://www.sashticonstruction.com/
@@ -8,6 +11,9 @@ RewriteRule ^(.*)$ https://www.sashticonstruction.com/$1 [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^(.*)$ https://www.sashticonstruction.com/$1 [R=301,L]
+
+# Ensure sitemap.xml and robots.txt never 404 due to a trailing slash
+RewriteRule ^(sitemap\.xml|robots\.txt)/$ https://www.sashticonstruction.com/$1 [R=301,L]
 
 # Redirect old building-contractors URL to building-contractors-salem
 RewriteRule ^services/building-contractors/?$ https://www.sashticonstruction.com/services/building-contractors-salem/ [R=301,L]
